@@ -2,6 +2,8 @@ const imageInput = document.getElementById('imageInput');
 const imageForm = document.getElementById('imageForm');
 const preview = document.getElementById('preview');
 
+
+
 imageInput.addEventListener('change', function(event) {
     const file = event.target.files[0];
     if (!file) {
