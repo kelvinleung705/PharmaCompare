@@ -5,8 +5,8 @@ const preview = document.getElementById('preview');
 
 
 
-const ws = new WebSocket('ws://localhost:5001/ws');
-//const ws = new WebSocket('wss://pharmacompare-3a46.onrender.com/ws');
+//const ws = new WebSocket('ws://localhost:5001/ws');
+const ws = new WebSocket('wss://pharmacompare-3a46.onrender.com/ws');
 
 //htps://pharmacompare-3a46.onrender.com
 
@@ -35,24 +35,8 @@ ws.onmessage = function(event) {
             //alert(serverJson['data'])
             localClientId = serverJson['data']
             const client_id_v = serverJson['data']
-            alert("cleint id is: "+ localClientId)
-            fetch('/client_id_set', {
-                method: 'POST',
-                headers: {
-                    'Content-Type': 'application/json'
-                },
-                body: JSON.stringify({ client_id: localClientId })
-            })
-            .then(response => response.text())
-            .then(result => {
-                console.log("Server response:", result);
-                //alert(result)
-        //alert("Image submitted successfully!");
-            })
-            .catch(error => {
-                console.error("Error submitting image:", error);
-                //alert("Submission failed.");
-            });
+            alert("cleint id is: "+ client_id_v)
+
         } else if (serverJson['type'] === 'update') {
             alert("Update: "+ serverJson['data'])
         }
@@ -60,6 +44,7 @@ ws.onmessage = function(event) {
 
     // You can do anything you want with the message here!
 };
+
 
 
 imageInput.addEventListener('change', function(event) {
