@@ -31,6 +31,8 @@ class pharmacy_receipt:
         self.pharmacy_address = None
         self.pharmacy_ident = None
         self.pharmacy_name = None
+        self.lat = None  # <--- ADD THIS
+        self.lng = None  # <--- ADD THIS
         self.valid = True
         self.drug_type = None
 
@@ -430,6 +432,11 @@ class pharmacy_receipt:
                 result = data['results'][0]
                 street_number = None
                 postal_code = None
+                street_name = ""
+
+                loc = result.get('geometry', {}).get('location', {})
+                lat = loc.get('lat')
+                lng = loc.get('lng')
 
                 for comp in result.get('address_components', []):
                     comp_types = comp.get('types', [])
@@ -496,6 +503,8 @@ class pharmacy_receipt:
                             self.pharmacy_address = formatted_address
                             self.pharmacy_ident = temp_pharmacy_ident_name[0]
                             self.pharmacy_name = temp_pharmacy_ident_name[1]
+                            self.lat = geo.get("lat")  # <--- ADD THIS
+                            self.lng = geo.get("lng")  # <--- ADD THIS
                             print("address found")
 
             if self.pharmacy_address is None:
@@ -511,6 +520,12 @@ class pharmacy_receipt:
 
     def get_pharmacy_name(self) -> str:
         return self.pharmacy_name
+
+    def get_coordinates(self) -> list[float]:
+        if self.lat is not None and self.lng is not None:
+            # GeoJSON requires [longitude, latitude]
+            return [float(self.lng), float(self.lat)]
+        return None
 
     def extract_and_access(self) -> bool:
         self.extract_key_value_pair()

@@ -140,6 +140,12 @@ class new_pharmacy_drug_receipt:
             pharmacy_document["medication"] = [ { "din": din, "pill type": is_pill, "cost": cost,
                                                   "recent date dispensed": date,
                                                   "record": [] } ]
+            coords = self.prescription_receipt.get_coordinates()
+            if coords:
+                pharmacy_document["location"] = {
+                    "type": "Point",
+                    "coordinates": coords  # [lng, lat]
+                }
             self.pharmacy_drug_list_col.insert_one(pharmacy_document)
 
 if __name__ == "__main__":
