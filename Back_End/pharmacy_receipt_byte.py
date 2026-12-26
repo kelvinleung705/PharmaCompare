@@ -50,7 +50,7 @@ if __name__ == "__main__":
     secret_access_key = os.getenv("AWS_Secret_Access_Key")
 
     # 1. Define the path to your image
-    image_path = r"C:\Users\kelvi\PycharmProjects\PharmaCompare\Back_End\WIN_20261225_19_59_34_Pro.jpg"
+    image_path = r"C:\Users\kelvi\PycharmProjects\PharmaCompare\Back_End\WIN_20261225_18_01_30_Pro.jpg"
 
     # 2. Open the file in binary read mode ('rb') and read its content
     try:
