@@ -456,6 +456,8 @@ class pharmacy_receipt:
                     "street_number": street_number,
                     "postal_code": postal_code,
                     "street_name": street_name,
+                    "lat": lat,  # <--- 2. ADD THIS
+                    "lng": lng,  # <--- 3. ADD THIS
                 }
             else:
                 print(f"Google Geocoding API returned status: {data.get('status')}. Results: {data.get('results')}")
