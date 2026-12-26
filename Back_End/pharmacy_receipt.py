@@ -409,30 +409,47 @@ class pharmacy_receipt:
         return self.date
 
     def normalize_address(self, address):
-        # import os # os is already imported at the top of the file
-        # load_dotenv() # <-- REMOVE THIS LINE
         API_KEY = os.getenv("Google_Geocoding_API_KEY")
         if not API_KEY:
             print("ERROR: Google Geocoding API Key is not set.")
-            # Decide how to handle this: either return None, or raise an error
-            # For now, let's return None so it doesn't crash, but it will fail address extraction.
             return None
 
-        url1 = "https://maps.googleapis.com/maps/api/geocode/json?address="
-        url2 = "&key="
-        # Properly encode the address for the URL
-        encoded_address = requests.utils.quote(address)
-        url = url1 + encoded_address + url2 + API_KEY
+        url = "https://maps.googleapis.com/maps/api/geocode/json"
+        params = {
+            "address": address,
+            "key": API_KEY,
+            "region": "ca",
+        }
 
         try:
-            response = requests.get(url, headers={'User-Agent': 'MyApp'})  # Removed params as url is fully constructed
-            response.raise_for_status()  # Raise an exception for bad status codes (4xx or 5xx)
+            response = requests.get(url, params=params, headers={'User-Agent': 'MyApp'}, timeout=10)
+            response.raise_for_status()
             data = response.json()
 
             if data.get('status') == 'OK' and data.get('results'):
-                # The Google Geocoding API returns a list of results.
-                # We are interested in the first one for this case.
-                return data['results'][0]['formatted_address']
+                result = data['results'][0]
+                street_number = None
+                postal_code = None
+
+                for comp in result.get('address_components', []):
+                    comp_types = comp.get('types', [])
+                    if 'street_number' in comp_types:
+                        street_number = re.sub(r'^\d+\s*-\s*', '', comp.get('long_name', '')).strip()
+                    elif 'postal_code' in comp_types:
+                        postal_code = re.sub(r'\s+', '', comp.get('long_name', '')).upper()
+                    elif 'route' in comp_types:
+                        street_name = comp.get('long_name', '').strip()
+
+                # Reject non-street results like "Canada" or "Mississauga, ON, Canada"
+                if not street_number or not postal_code:
+                    return None
+
+                return {
+                    "formatted_address": result['formatted_address'],
+                    "street_number": street_number,
+                    "postal_code": postal_code,
+                    "street_name": street_name,
+                }
             else:
                 print(f"Google Geocoding API returned status: {data.get('status')}. Results: {data.get('results')}")
                 return None
@@ -444,27 +461,44 @@ class pharmacy_receipt:
             return None
 
     def extract_address(self, pharmacy_list_obj) -> str:
+        skip_prefixes = (
+            "rx", "tx", "din", "fee", "cost", "total", "qty", "days",
+            "mfr", "llc", "tel", "date", "refills", "pricing", "patient",
+            "pharmacist", "r.ph", "drug", "store"
+        )
         if self.valid:
-            i = 0
-            while i < len(self.lines):
-                line = self.lines[i]
-                print(line)
-                formatted_line = re.sub(r'[^a-zA-Z0-9]', '', line)
+            receipt_text = " ".join(self.lines).upper()
+
+            for line in self.lines:
+                clean = line.strip()
+                if not clean or clean.lower().startswith(skip_prefixes):
+                    continue
+
+                formatted_line = re.sub(r'[^a-zA-Z0-9]', '', clean)
                 english_chars = re.findall(r"[a-zA-Z]", formatted_line)
-                count = len(english_chars)
-                if count > len(formatted_line)//2:
-                    formatted_address = self.normalize_address(line)
-                    if formatted_address is not None and (self.pharmacy_address == None or len(formatted_address) > len(self.pharmacy_address)):
-                        print("CP1: ", formatted_address)
-                        temp_pharmacy_ident_name = pharmacy_list_obj.check_pharmacy_address_list(formatted_address)
+                has_digit = any(ch.isdigit() for ch in formatted_line)
+
+                if has_digit and len(english_chars) > len(formatted_line) // 2:
+                    geo = self.normalize_address(clean)
+                    if not geo:
+                        continue
+
+                    formatted_address = geo["formatted_address"]
+                    if self.pharmacy_address is None or len(formatted_address) > len(self.pharmacy_address):
+                        print("CP1:", geo)
+                        temp_pharmacy_ident_name = pharmacy_list_obj.check_pharmacy_address_list(
+                            geo["street_number"],
+                            geo["postal_code"],
+                            receipt_text,
+                        )
                         if temp_pharmacy_ident_name:
-                            print("CP2: ", temp_pharmacy_ident_name)
+                            print("CP2:", temp_pharmacy_ident_name)
                             self.pharmacy_address = formatted_address
                             self.pharmacy_ident = temp_pharmacy_ident_name[0]
                             self.pharmacy_name = temp_pharmacy_ident_name[1]
                             print("address found")
-                i += 1
-            if self.pharmacy_address == None:
+
+            if self.pharmacy_address is None:
                 self.valid = False
                 self.pharmacy_address = "No address found"
         return self.pharmacy_address

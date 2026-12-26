@@ -1,8 +1,6 @@
 import json
-from encodings.punycode import selective_find
 from add_pharmacy_drug_receipt import new_pharmacy_drug_receipt
 from pharmacy_receipt import pharmacy_receipt
-import pandas as pd
 import boto3
 from dotenv import load_dotenv
 import os
@@ -52,7 +50,7 @@ if __name__ == "__main__":
     secret_access_key = os.getenv("AWS_Secret_Access_Key")
 
     # 1. Define the path to your image
-    image_path = "C:/Users/kelvi/OneDrive - University of Toronto/Desktop/Drug Receipt/20250527_164112.jpg"
+    image_path = r"C:\Users\kelvi\PycharmProjects\PharmaCompare\Back_End\WIN_20261225_19_59_34_Pro.jpg"
 
     # 2. Open the file in binary read mode ('rb') and read its content
     try:

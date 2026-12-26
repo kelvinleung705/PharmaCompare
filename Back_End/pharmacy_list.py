@@ -9,22 +9,76 @@ class pharmacy_list:
     def __init__(self):
         self.pharmacy_address_list = []
 
-    def check_pharmacy_address_list(self, pharmacy_address) -> list[str]:
-        for i in range(len(self.pharmacy_address_list)):
-            if pharmacy_address in self.pharmacy_address_list[i][2]:
-                print(i)
-                return [self.pharmacy_address_list[i][0], self.pharmacy_address_list[i][1]]
-
     def get_pharmacy_address_list(self):
         BASE_DIR = os.path.dirname(os.path.abspath(__file__))
         csv_path = os.path.join(BASE_DIR, '..', 'Data', 'Ontario_Pharmacy_Information.csv')
+        self.pharmacy_address_list = []
         with open(csv_path, mode='r', encoding='utf-8-sig') as file:
             csvFile = csv.reader(file)
             title_line = next(csvFile)
             for lines in csvFile:
-                #print(lines[11])
-                self.pharmacy_address_list.append([lines[3], lines[4], lines[11]])
+                # [0: ident, 1: name, 2: formatted_address, 3: ADDRESS_LINE_1, 4: POSTAL_CODE]
+                self.pharmacy_address_list.append([
+                    lines[3],
+                    lines[4],
+                    lines[11],
+                    lines[5],
+                    lines[8],
+                ])
 
+    def check_pharmacy_address_list(
+        self,
+        street_number: str,
+        postal_code: str,
+        street_name: str = "",
+        receipt_text: str = "",
+    ):
+        target_postal = re.sub(r'\s+', '', str(postal_code)).upper()
+        target_num = str(street_number).strip()
+
+        suffixes = {
+            "RD", "ROAD", "ST", "STREET", "AVE", "AVENUE", "BLVD", "BOULEVARD",
+            "DR", "DRIVE", "WAY", "CRT", "COURT", "LN", "LANE", "N", "S", "E", "W"
+        }
+        target_words = {
+            w for w in re.findall(r'[A-Z]+', str(street_name).upper())
+            if w not in suffixes
+        }
+
+        matches = []
+        for entry in self.pharmacy_address_list:
+            ident, name, _, addr_line_1, csv_postal_raw = entry
+
+            csv_postal = re.sub(r'\s+', '', str(csv_postal_raw)).upper()
+            if csv_postal != target_postal:
+                continue
+
+            m = re.search(r'(?:^|\s|-)(\d+)\s+[A-Za-z]', str(addr_line_1).strip())
+            csv_num = m.group(1) if m else ""
+            if csv_num != target_num:
+                continue
+
+            # Street-name check goes right here, after postal code and street number match
+            csv_words = set(re.findall(r'[A-Z]+', str(addr_line_1).upper()))
+            if target_words and not (target_words & csv_words):
+                continue
+
+            matches.append([ident.strip(), name.strip()])
+
+        if not matches:
+            return None
+
+        if len(matches) > 1 and receipt_text:
+            receipt_words = set(re.findall(r'[A-Z0-9]+', receipt_text.upper()))
+            best_match = max(
+                matches,
+                key=lambda item: len(set(re.findall(r'[A-Z0-9]+', item[1].upper())) & receipt_words)
+            )
+            best_score = len(set(re.findall(r'[A-Z0-9]+', best_match[1].upper())) & receipt_words)
+            if best_score > 0:
+                return best_match
+
+        return matches[0]
 
     def normalize_address(self, address):
         import os
