@@ -9,10 +9,10 @@ load_dotenv()
 app = Flask(__name__)
 
 # Connect to MongoDB (fill in your cluster host, database name, and collection name from add_pharmacy_drug_receipt.py)
-mongo_user = quote_plus(os.getenv("MongoDB_Username", ""))
-mongo_pass = quote_plus(os.getenv("MongoDB_Password", ""))
+mongo_user = os.getenv("MongoDB_Username")
+mongo_pass = os.getenv("MongoDB_Password")
 client = MongoClient(f"mongodb+srv://{mongo_user}:{mongo_pass}@YOUR_CLUSTER.mongodb.net/?retryWrites=true&w=majority")
-collection = client["YOUR_DB_NAME"]["YOUR_COLLECTION_NAME"]
+collection = client["Drug_Price"]["pharmacy_drug_list"]
 
 
 @app.route('/', methods=['POST', 'GET'])
