@@ -15,5 +15,24 @@ buildNumber.properties
 .project
 # JDT-specific (Eclipse Java Development Tools)
 .classpath
+
+# Secrets & Python virtual environments
 .env
 env/
+Testing_Range/env/
+venv/
+.venv/
+__pycache__/
+*.py[cod]
+
+# PyCharm / IDE files
+.idea/
+
+# Images
+*.jpg
+*.jpeg
+*.png
+*.jfif
+*.webp
+*.gif
+*.bmp
