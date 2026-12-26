@@ -10,8 +10,9 @@
             font-family: sans-serif;
         }
 
-        /* Essential: The map will not show up without a defined height */
+        /* display: block is required so height and width apply to custom elements */
         gmp-map {
+            display: block;
             height: 400px;
             width: 100%;
             margin-top: 30px;
@@ -23,6 +24,7 @@
             margin: 20px 0;
             min-height: 100px;
         }
+
         img {
             max-width: 500px;
             height: auto;
@@ -32,8 +34,8 @@
         }
     </style>
     <script
-        src="https://maps.googleapis.com/maps/api/js?key={{ google_map_api }}&libraries=maps,marker"
-        defer
+        async
+        src="https://maps.googleapis.com/maps/api/js?loading=async&key={{ google_map_api }}&libraries=maps,marker"
     ></script>
 {% endblock %}
 
@@ -44,7 +46,6 @@
         <h1 style="text-align: center">Upload an Image (In Memory)</h1>
         <form id="imageForm" method="POST" enctype="multipart/form-data">
             <input id="imageInput" type="file" name="image" accept="image/*" required>
-            <!input type="hidden" name="image_base64" id="imageBase64Input">
             <button type="submit">Upload</button>
         </form>
 
@@ -56,11 +57,10 @@
             <img src="{{ image_data }}" style="max-width: 500px; margin-top: 20px;">
         {% endif %}
     </div>
+
     <div>
-        <gmp-map center="41.027748173921374, -92.41852445367961" zoom="13" map-id="DEMO_MAP_ID" style="height: 400px"></gmp-map>
+        <gmp-map id="pharmacyMap" center="43.59536, -79.7856" zoom="13" map-id="DEMO_MAP_ID">
+            <gmp-advanced-marker id="pharmacyMarker" position="43.59536, -79.7856" title="Pharmacy"></gmp-advanced-marker>
+        </gmp-map>
     </div>
-
-
-
 {% endblock %}
-

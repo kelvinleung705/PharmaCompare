@@ -38,7 +38,20 @@ ws.onmessage = function(event) {
             alert("cleint id is: "+ client_id_v)
 
         } else if (serverJson['type'] === 'update') {
-            alert("Update: "+ serverJson['data'])
+            console.log("Update payload:", serverJson);
+            alert("Update: " + serverJson['data']);
+
+            // Example if your WebSocket update includes lat & lng:
+            if (serverJson.lat && serverJson.lng) {
+                const pos = { lat: Number(serverJson.lat), lng: Number(serverJson.lng) };
+                const mapEl = document.getElementById('pharmacyMap');
+                const markerEl = document.getElementById('pharmacyMarker');
+                mapEl.center = pos;
+                markerEl.position = pos;
+                if (serverJson.pharmacy_name) {
+                    markerEl.title = serverJson.pharmacy_name;
+                }
+            }
         }
     }
 
@@ -58,7 +71,6 @@ imageInput.addEventListener('change', function(event) {
     reader.onload = function(e) {
         preview.src = e.target.result;
         preview.style.display = 'block';
-        document.getElementById('imageBase64Input').value = e.target.result;
     }
     reader.readAsDataURL(file);
 });
