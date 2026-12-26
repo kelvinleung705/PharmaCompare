@@ -4,7 +4,30 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="8c3e316a-377f-427b-bfe4-49d82703f0ad" name="Changes" comment="" />
+    <list default="true" id="8c3e316a-377f-427b-bfe4-49d82703f0ad" name="Changes" comment="">
+      <change beforePath="$PROJECT_DIR$/.gitignore" beforeDir="false" afterPath="$PROJECT_DIR$/.gitignore" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/PharmaCompare.iml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/PharmaCompare.iml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/misc.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/misc.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/shelf/Uncommitted_changes_before_Checkout_at_12_26_2025_3_26_AM_[Changes]/shelved.patch" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/shelf/Uncommitted_changes_before_Checkout_at_12_26_2025_3_28_AM_[Changes]/shelved.patch" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/shelf/Uncommitted_changes_before_rebase_[Changes]2/shelved.patch" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/shelf/Uncommitted_changes_before_rebase_[Changes]3/shelved.patch" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/shelf/Uncommitted_changes_before_rebase_[Changes]4/shelved.patch" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Back_End/add_pharmacy_drug.py" beforeDir="false" afterPath="$PROJECT_DIR$/Back_End/decommission/add_pharmacy_drug.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Back_End/appold.py" beforeDir="false" afterPath="$PROJECT_DIR$/Back_End/testing/appold.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Back_End/flask_test.py" beforeDir="false" afterPath="$PROJECT_DIR$/Back_End/testing/flask_test.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Back_End/loginIAM test.py" beforeDir="false" afterPath="$PROJECT_DIR$/Back_End/testing/loginIAM test.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Back_End/mongodb_test.py" beforeDir="false" afterPath="$PROJECT_DIR$/Back_End/testing/mongodb_test.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Back_End/mongodb_text_pharmacy_receipt.py" beforeDir="false" afterPath="$PROJECT_DIR$/Back_End/testing/mongodb_text_pharmacy_receipt.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Back_End/pharmacy_receipt_file.py" beforeDir="false" afterPath="$PROJECT_DIR$/Back_End/decommission/pharmacy_receipt_file.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Back_End/server.py" beforeDir="false" afterPath="$PROJECT_DIR$/Back_End/decommission/server.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Back_End/textcract_blocks.py" beforeDir="false" afterPath="$PROJECT_DIR$/Back_End/testing/textcract_blocks.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Back_End/textcract_key_value_form.py" beforeDir="false" afterPath="$PROJECT_DIR$/Back_End/testing/textcract_key_value_form.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Back_End/textcrat_query.py" beforeDir="false" afterPath="$PROJECT_DIR$/Back_End/testing/textcrat_query.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Back_End/textcrat_test.py" beforeDir="false" afterPath="$PROJECT_DIR$/Back_End/testing/textcrat_test.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Back_End/websockettest.py" beforeDir="false" afterPath="$PROJECT_DIR$/Back_End/testing/websockettest.py" afterDir="false" />
+    </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
     <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
@@ -54,6 +77,65 @@
   <component name="HighlightingSettingsPerFile">
     <setting file="file://$PROJECT_DIR$/Testing Range/mongodb_test.py" root0="FORCE_HIGHLIGHTING" />
   </component>
+  <component name="NextEditCompletionFeaturesState">
+    <decayedCancelled>
+      <entry key="MS100" value="6.190740396057165E-179" />
+      <entry key="MS500" value="6.395096159928001E-36" />
+      <entry key="S2" value="8.018171168289673E-9" />
+      <entry key="S5" value="0.0030717142729067277" />
+      <entry key="S10" value="0.23743743154641767" />
+      <entry key="S30" value="4.39198638845031" />
+      <entry key="S60" value="9.130523387091834" />
+      <entry key="M2" value="13.169574868792258" />
+      <entry key="M5" value="16.408473347517216" />
+      <entry key="M10" value="17.65666895269452" />
+      <entry key="M15" value="18.0935275851057" />
+      <entry key="M30" value="18.541214962741215" />
+      <entry key="H1" value="18.769203207364797" />
+      <entry key="H2" value="18.88424837885544" />
+      <entry key="H4" value="18.942035612229084" />
+      <entry key="D1" value="18.99032694324751" />
+      <entry key="W1" value="18.99861783260044" />
+    </decayedCancelled>
+    <decayedSelected>
+      <entry key="MS100" value="1.0" />
+      <entry key="MS500" value="1.0" />
+      <entry key="S2" value="1.0" />
+      <entry key="S5" value="1.0" />
+      <entry key="S10" value="1.0" />
+      <entry key="S30" value="1.0" />
+      <entry key="S60" value="1.0" />
+      <entry key="M2" value="1.0" />
+      <entry key="M5" value="1.0" />
+      <entry key="M10" value="1.0" />
+      <entry key="M15" value="1.0" />
+      <entry key="M30" value="1.0" />
+      <entry key="H1" value="1.0" />
+      <entry key="H2" value="1.0" />
+      <entry key="H4" value="1.0" />
+      <entry key="D1" value="1.0" />
+      <entry key="W1" value="1.0" />
+    </decayedSelected>
+    <decayedShown>
+      <entry key="MS100" value="9.631178754817956E-4" />
+      <entry key="MS500" value="0.24930781283801737" />
+      <entry key="S2" value="0.7066168299453474" />
+      <entry key="S5" value="0.8733782914457356" />
+      <entry key="S10" value="1.1702281709156845" />
+      <entry key="S30" value="5.368354313816081" />
+      <entry key="S60" value="10.118224082919253" />
+      <entry key="M2" value="14.163228527616576" />
+      <entry key="M5" value="17.40587264030196" />
+      <entry key="M10" value="18.655356682693057" />
+      <entry key="M15" value="19.092649962182552" />
+      <entry key="M30" value="19.540774729745372" />
+      <entry key="H1" value="19.76898272908719" />
+      <entry key="H2" value="19.8841380484604" />
+      <entry key="H4" value="19.94198042411535" />
+      <entry key="D1" value="19.99031774203703" />
+      <entry key="W1" value="19.998616518063532" />
+    </decayedShown>
+  </component>
   <component name="ProblemsViewState">
     <option name="selectedTabId" value="ProjectErrors" />
   </component>
@@ -65,68 +147,72 @@
     <option name="hideEmptyMiddlePackages" value="true" />
     <option name="showLibraryContents" value="true" />
   </component>
-  <component name="PropertiesComponent">{
-  &quot;keyToString&quot;: {
-    &quot;DefaultHtmlFileTemplate&quot;: &quot;HTML File&quot;,
-    &quot;JavaScript Debug.index.html.executor&quot;: &quot;Run&quot;,
-    &quot;Python.Run Flask App.executor&quot;: &quot;Run&quot;,
-    &quot;Python.add_pharmacy_drug.executor&quot;: &quot;Run&quot;,
-    &quot;Python.add_pharmacy_drug_receipt.executor&quot;: &quot;Run&quot;,
-    &quot;Python.app.executor&quot;: &quot;Debug&quot;,
-    &quot;Python.client.executor&quot;: &quot;Run&quot;,
-    &quot;Python.client_local.executor&quot;: &quot;Run&quot;,
-    &quot;Python.client_local_websocket.executor&quot;: &quot;Run&quot;,
-    &quot;Python.client_websocket_async.executor&quot;: &quot;Run&quot;,
-    &quot;Python.client_websocket_both_rander.executor&quot;: &quot;Run&quot;,
-    &quot;Python.client_websocket_heroku.executor&quot;: &quot;Run&quot;,
-    &quot;Python.client_websocket_local_client_rander_server.executor&quot;: &quot;Run&quot;,
-    &quot;Python.flask_test.executor&quot;: &quot;Run&quot;,
-    &quot;Python.loginIAM test.executor&quot;: &quot;Run&quot;,
-    &quot;Python.mongodb_test.executor&quot;: &quot;Run&quot;,
-    &quot;Python.mongodb_text_pharmacy_receipt.executor&quot;: &quot;Debug&quot;,
-    &quot;Python.pharmacy_list (1).executor&quot;: &quot;Run&quot;,
-    &quot;Python.pharmacy_list.executor&quot;: &quot;Run&quot;,
-    &quot;Python.pharmacy_receipt.executor&quot;: &quot;Debug&quot;,
-    &quot;Python.pharmacy_receipt_byte.executor&quot;: &quot;Run&quot;,
-    &quot;Python.pharmacy_receipt_file.executor&quot;: &quot;Debug&quot;,
-    &quot;Python.server.executor&quot;: &quot;Run&quot;,
-    &quot;Python.server_fastapi.executor&quot;: &quot;Run&quot;,
-    &quot;Python.textcract_blocks.executor&quot;: &quot;Run&quot;,
-    &quot;Python.textcract_key_value_form.executor&quot;: &quot;Run&quot;,
-    &quot;Python.textcrat_query.executor&quot;: &quot;Run&quot;,
-    &quot;Python.textcrat_test.executor&quot;: &quot;Run&quot;,
-    &quot;Python.textract_test.executor&quot;: &quot;Run&quot;,
-    &quot;Python.websockettest (1).executor&quot;: &quot;Run&quot;,
-    &quot;Python.websockettest.executor&quot;: &quot;Run&quot;,
-    &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
-    &quot;RunOnceActivity.TerminalTabsStorage.copyFrom.TerminalArrangementManager.252&quot;: &quot;true&quot;,
-    &quot;RunOnceActivity.git.unshallow&quot;: &quot;true&quot;,
-    &quot;SHARE_PROJECT_CONFIGURATION_FILES&quot;: &quot;true&quot;,
-    &quot;git-widget-placeholder&quot;: &quot;main&quot;,
-    &quot;last_opened_file_path&quot;: &quot;C:/Users/kelvi/PycharmProjects/PharmaCompare/Back_End&quot;,
-    &quot;node.js.detected.package.eslint&quot;: &quot;true&quot;,
-    &quot;node.js.detected.package.tslint&quot;: &quot;true&quot;,
-    &quot;node.js.selected.package.eslint&quot;: &quot;(autodetect)&quot;,
-    &quot;node.js.selected.package.tslint&quot;: &quot;(autodetect)&quot;,
-    &quot;nodejs_package_manager_path&quot;: &quot;npm&quot;,
-    &quot;settings.editor.selected.configurable&quot;: &quot;vcs.Git&quot;,
-    &quot;vue.rearranger.settings.migration&quot;: &quot;true&quot;
+  <component name="PropertiesComponent"><![CDATA[{
+  "keyToString": {
+    "DefaultHtmlFileTemplate": "HTML File",
+    "JavaScript Debug.index.html.executor": "Run",
+    "Python.Run Flask App.executor": "Run",
+    "Python.add_pharmacy_drug.executor": "Run",
+    "Python.add_pharmacy_drug_receipt.executor": "Run",
+    "Python.app.executor": "Debug",
+    "Python.client.executor": "Run",
+    "Python.client_local.executor": "Run",
+    "Python.client_local_websocket.executor": "Run",
+    "Python.client_websocket_async.executor": "Run",
+    "Python.client_websocket_both_rander.executor": "Run",
+    "Python.client_websocket_heroku.executor": "Run",
+    "Python.client_websocket_local_client_rander_server.executor": "Run",
+    "Python.flask_test.executor": "Run",
+    "Python.loginIAM test.executor": "Run",
+    "Python.mongodb_test.executor": "Run",
+    "Python.mongodb_text_pharmacy_receipt.executor": "Debug",
+    "Python.pharmacy_list (1).executor": "Run",
+    "Python.pharmacy_list.executor": "Run",
+    "Python.pharmacy_receipt.executor": "Debug",
+    "Python.pharmacy_receipt_byte.executor": "Run",
+    "Python.pharmacy_receipt_file.executor": "Debug",
+    "Python.server.executor": "Run",
+    "Python.server_fastapi.executor": "Run",
+    "Python.textcract_blocks.executor": "Run",
+    "Python.textcract_key_value_form.executor": "Run",
+    "Python.textcrat_query.executor": "Run",
+    "Python.textcrat_test.executor": "Run",
+    "Python.textract_test.executor": "Run",
+    "Python.websockettest (1).executor": "Run",
+    "Python.websockettest.executor": "Run",
+    "RunOnceActivity.ShowReadmeOnStart": "true",
+    "RunOnceActivity.TerminalTabsStorage.copyFrom.TerminalArrangementManager.252": "true",
+    "RunOnceActivity.git.unshallow": "true",
+    "RunOnceActivity.typescript.service.memoryLimit.init": "true",
+    "SHARE_PROJECT_CONFIGURATION_FILES": "true",
+    "git-widget-placeholder": "main",
+    "last_opened_file_path": "C:/Users/kelvi/PycharmProjects/PharmaCompare/Back_End",
+    "node.js.detected.package.eslint": "true",
+    "node.js.detected.package.jshint": "true",
+    "node.js.detected.package.tslint": "true",
+    "node.js.selected.package.eslint": "(autodetect)",
+    "node.js.selected.package.jshint": "",
+    "node.js.selected.package.tslint": "(autodetect)",
+    "nodejs_package_manager_path": "npm",
+    "python.packages.toolwindow.project.migrated.to.right.top.v2": "true",
+    "settings.editor.selected.configurable": "com.intellij.pycharm.community.ide.impl.configuration.interpreter.PyAllInterpretersConfigurable",
+    "vue.rearranger.settings.migration": "true"
   }
-}</component>
+}]]></component>
   <component name="RecentsManager">
     <key name="CopyFile.RECENT_KEYS">
       <recent name="C:\Users\kelvi\PycharmProjects\PharmaCompare\Back_End" />
       <recent name="C:\Users\kelvi\PycharmProjects\PharmaCompare\Front_End" />
     </key>
     <key name="MoveFile.RECENT_KEYS">
+      <recent name="C:\Users\kelvi\PycharmProjects\PharmaCompare\Back_End\decommission" />
+      <recent name="C:\Users\kelvi\PycharmProjects\PharmaCompare\Back_End\testing" />
       <recent name="C:\Users\kelvi\PycharmProjects\PharmaCompare" />
       <recent name="C:\Users\kelvi\PycharmProjects\PharmaCompare\Testing_Range" />
       <recent name="C:\Users\kelvi\PycharmProjects\PharmaCompare\Testing_Range\static\js" />
-      <recent name="C:\Users\kelvi\PycharmProjects\PharmaCompare\Testing_Range\static" />
-      <recent name="C:\Users\kelvi\PycharmProjects\PharmaCompare\Testing Range" />
     </key>
   </component>
-  <component name="RunManager">
+  <component name="RunManager" selected="Python.Run Flask App">
     <configuration name="Run Flask App" type="PythonConfigurationType" factoryName="Python">
       <module name="PharmaCompare" />
       <option name="ENV_FILES" value="" />
@@ -141,6 +227,8 @@
       <option name="ADD_CONTENT_ROOTS" value="true" />
       <option name="ADD_SOURCE_ROOTS" value="true" />
       <EXTENSION ID="PythonCoverageRunConfigurationExtension" runner="coverage.py" />
+      <option name="RUN_TOOL" value="" />
+      <option name="RUN_AS_SCRIPT" value="" />
       <option name="SCRIPT_NAME" value="C:\Users\kelvi\PycharmProjects\PharmaCompare\Testing_Range\appold.py" />
       <option name="PARAMETERS" value="" />
       <option name="SHOW_COMMAND_LINE" value="false" />
@@ -164,6 +252,8 @@
       <option name="ADD_CONTENT_ROOTS" value="true" />
       <option name="ADD_SOURCE_ROOTS" value="true" />
       <EXTENSION ID="PythonCoverageRunConfigurationExtension" runner="coverage.py" />
+      <option name="RUN_TOOL" value="" />
+      <option name="RUN_AS_SCRIPT" value="" />
       <option name="SCRIPT_NAME" value="$PROJECT_DIR$/Testing_Range/client_local_websocket.py" />
       <option name="PARAMETERS" value="" />
       <option name="SHOW_COMMAND_LINE" value="false" />
@@ -187,6 +277,8 @@
       <option name="ADD_CONTENT_ROOTS" value="true" />
       <option name="ADD_SOURCE_ROOTS" value="true" />
       <EXTENSION ID="PythonCoverageRunConfigurationExtension" runner="coverage.py" />
+      <option name="RUN_TOOL" value="" />
+      <option name="RUN_AS_SCRIPT" value="" />
       <option name="SCRIPT_NAME" value="$PROJECT_DIR$/Testing_Range/mongodb_text_pharmacy_receipt.py" />
       <option name="PARAMETERS" value="" />
       <option name="SHOW_COMMAND_LINE" value="false" />
@@ -209,6 +301,9 @@
       <option name="IS_MODULE_SDK" value="true" />
       <option name="ADD_CONTENT_ROOTS" value="true" />
       <option name="ADD_SOURCE_ROOTS" value="true" />
+      <EXTENSION ID="PythonCoverageRunConfigurationExtension" runner="coverage.py" />
+      <option name="RUN_TOOL" value="" />
+      <option name="RUN_AS_SCRIPT" value="" />
       <option name="SCRIPT_NAME" value="$PROJECT_DIR$/Back_End/pharmacy_receipt_byte.py" />
       <option name="PARAMETERS" value="" />
       <option name="SHOW_COMMAND_LINE" value="false" />
@@ -232,6 +327,8 @@
       <option name="ADD_CONTENT_ROOTS" value="true" />
       <option name="ADD_SOURCE_ROOTS" value="true" />
       <EXTENSION ID="PythonCoverageRunConfigurationExtension" runner="coverage.py" />
+      <option name="RUN_TOOL" value="" />
+      <option name="RUN_AS_SCRIPT" value="" />
       <option name="SCRIPT_NAME" value="$PROJECT_DIR$/Testing_Range/websockettest.py" />
       <option name="PARAMETERS" value="" />
       <option name="SHOW_COMMAND_LINE" value="false" />
@@ -255,6 +352,8 @@
       <option name="ADD_CONTENT_ROOTS" value="true" />
       <option name="ADD_SOURCE_ROOTS" value="true" />
       <EXTENSION ID="PythonCoverageRunConfigurationExtension" runner="coverage.py" />
+      <option name="RUN_TOOL" value="" />
+      <option name="RUN_AS_SCRIPT" value="" />
       <option name="SCRIPT_NAME" value="C:\Users\kelvi\PycharmProjects\PharmaCompare\Testing_Range\websockettest.py" />
       <option name="PARAMETERS" value="" />
       <option name="SHOW_COMMAND_LINE" value="false" />
@@ -285,7 +384,7 @@
   <component name="SharedIndexes">
     <attachedChunks>
       <set>
-        <option value="bundled-python-sdk-8753aad8314d-d902c0275401-com.jetbrains.pycharm.community.sharedIndexes.bundled-PC-252.25557.178" />
+        <option value="bundled-python-sdk-bd0420dd69d0-f23a76ab2c22-com.jetbrains.pycharm.pro.sharedIndexes.bundled-PY-263.8311.194" />
       </set>
     </attachedChunks>
   </component>
@@ -342,6 +441,7 @@
       <workItem from="1754267773347" duration="891000" />
       <workItem from="1755902280028" duration="67000" />
       <workItem from="1756149089168" duration="453000" />
+      <workItem from="1798245738569" duration="915000" />
     </task>
     <servers />
   </component>
@@ -405,7 +505,7 @@
           <option name="timeStamp" value="49" />
         </line-breakpoint>
         <line-breakpoint enabled="true" suspend="THREAD" type="python-line">
-          <url>file://$PROJECT_DIR$/Back_End/pharmacy_receipt_file.py</url>
+          <url>file://$PROJECT_DIR$/Back_End/decommission/pharmacy_receipt_file.py</url>
           <line>77</line>
           <option name="timeStamp" value="56" />
         </line-breakpoint>

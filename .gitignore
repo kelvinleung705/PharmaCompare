@@ -22,6 +22,7 @@ env/
 Testing_Range/env/
 venv/
 .venv/
+pharmaCompare_venv/
 __pycache__/
 *.py[cod]
 
