@@ -12,7 +12,6 @@
 
         /* Essential: The map will not show up without a defined height */
         gmp-map {
-            display: block;
             height: 400px;
             width: 100%;
             margin-top: 30px;
@@ -33,8 +32,8 @@
         }
     </style>
     <script
-        async
-        src="https://maps.googleapis.com/maps/api/js?loading=async&key={{ google_map_api }}&libraries=maps,marker"
+        src="https://maps.googleapis.com/maps/api/js?key={{ google_map_api }}&libraries=maps,marker"
+        defer
     ></script>
 {% endblock %}
 
@@ -58,9 +57,7 @@
         {% endif %}
     </div>
     <div>
-        <gmp-map id="pharmacyMap" center="43.6532, -79.3832" zoom="13" map-id="DEMO_MAP_ID">
-            <gmp-advanced-marker id="pharmacyMarker" position="43.59536, -79.7856" title="Pharmacy"></gmp-advanced-marker>
-        </gmp-map>
+        <gmp-map center="41.027748173921374, -92.41852445367961" zoom="13" map-id="DEMO_MAP_ID" style="height: 400px"></gmp-map>
     </div>
 
 
