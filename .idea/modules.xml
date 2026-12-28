@@ -3,6 +3,7 @@
   <component name="ProjectModuleManager">
     <modules>
       <module fileurl="file://$PROJECT_DIR$/.idea/PharmaCompare.iml" filepath="$PROJECT_DIR$/.idea/PharmaCompare.iml" />
+      <module fileurl="file://$PROJECT_DIR$/.idea/data.iml" filepath="$PROJECT_DIR$/.idea/data.iml" />
     </modules>
   </component>
 </project>

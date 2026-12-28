@@ -55,24 +55,10 @@
             <h2>Server-processed Preview (After Upload):</h2>
             <img src="{{ image_data }}" style="max-width: 500px; margin-top: 20px;">
         {% endif %}
-    </div>
-
     <div>
-        <gmp-map id="pharmacyMap" center="43.6532, -79.3832" zoom="10" map-id="DEMO_MAP_ID">
-            {% if pharmacies %}
-                {% for p in pharmacies %}
-                    <gmp-advanced-marker
-                        position="{{ p.lat }}, {{ p.lng }}"
-                        title="{{ p.name }} ({{ p.address }})"
-                    ></gmp-advanced-marker>
-                {% endfor %}
-            {% else %}
-                <gmp-advanced-marker
-                    id="pharmacyMarker"
-                    position="43.59536, -79.7856"
-                    title="Pharmacy"
-                ></gmp-advanced-marker>
-            {% endif %}
-        </gmp-map>
+        <gmp-map id="pharmacyMap" center="43.6532, -79.3832" zoom="10" map-id="DEMO_MAP_ID"></gmp-map>
     </div>
+    <script id="pharmaciesData" type="application/json">
+        {{ pharmacies | tojson }}
+    </script>
 {% endblock %}

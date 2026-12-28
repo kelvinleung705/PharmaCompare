@@ -42,14 +42,11 @@ ws.onmessage = function(event) {
             alert("Update: " + serverJson['data']);
 
             // Example if your WebSocket update includes lat & lng:
-            if (serverJson.lat && serverJson.lng) {
+            if (serverJson.lat != null && serverJson.lng != null) {
                 const pos = { lat: Number(serverJson.lat), lng: Number(serverJson.lng) };
                 const mapEl = document.getElementById('pharmacyMap');
-                const markerEl = document.getElementById('pharmacyMarker');
-                mapEl.center = pos;
-                markerEl.position = pos;
-                if (serverJson.pharmacy_name) {
-                    markerEl.title = serverJson.pharmacy_name;
+                if (mapEl) {
+                    mapEl.center = pos;
                 }
             }
         }
@@ -132,38 +129,180 @@ imageForm.addEventListener('submit', async function(event) {
 
 
 
-
+function waitForInnerMap(mapEl) {
+    return new Promise((resolve) => {
+        if (mapEl.innerMap) {
+            resolve(mapEl.innerMap);
+            return;
+        }
+        const timer = setInterval(() => {
+            if (mapEl.innerMap) {
+                clearInterval(timer);
+                resolve(mapEl.innerMap);
+            }
+        }, 50);
+    });
+}
 /*
-imageForm.addEventListener('submit', function(event) {
-    event.preventDefault();  // Prevent traditional form submission
+// 建立自訂 HTML/SVG 圖釘，讓 hover 事件 100% 穩定
+function createPinElement() {
+    const el = document.createElement('div');
+    el.className = 'pharmacy-pin-el';
+    el.innerHTML = `
+        <svg width="28" height="36" viewBox="0 0 28 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M14 0C6.27 0 0 6.27 0 14C0 24.5 14 36 14 36C14 36 28 24.5 28 14C28 6.27 21.73 0 14 0Z" fill="#EA4335" stroke="#B31412" stroke-width="1.5"/>
+            <circle cx="14" cy="13.5" r="5" fill="#FFFFFF"/>
+        </svg>
+    `;
+    return el;
+}
+*/
+function createPinElement(fee) {
+    const el = document.createElement('div');
+    el.className = 'pharmacy-pin-el';
+    if (fee !== null && fee !== undefined && fee !== '') {
+        const formatted = typeof fee === 'number' ? `$${fee.toFixed(2)}` : fee;
+        el.classList.add('pharmacy-price-badge');
+        el.textContent = formatted;
+    } else {
+        el.innerHTML = `
+            <svg width="28" height="36" viewBox="0 0 28 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M14 0C6.27 0 0 6.27 0 14C0 24.5 14 36 14 36C14 36 28 24.5 28 14C28 6.27 21.73 0 14 0Z" fill="#EA4335" stroke="#B31412" stroke-width="1.5"/>
+                <circle cx="14" cy="13.5" r="5" fill="#FFFFFF"/>
+            </svg>
+        `;
+    }
+    return el;
+}
+async function initPharmacyMap() {
+    const mapEl = document.getElementById('pharmacyMap');
+    const dataEl = document.getElementById('pharmaciesData');
+    if (!mapEl || !dataEl) return;
 
-    const imageBase64 = document.getElementById('imageBase64Input').value;
-    if (!imageBase64) {
-        alert("Please select an image first");
-        return;
+    await customElements.whenDefined('gmp-map');
+    const innerMap = await waitForInnerMap(mapEl);
+
+    const { InfoWindow } = await google.maps.importLibrary('maps');
+    const { AdvancedMarkerElement } = await google.maps.importLibrary('marker');
+
+    const pharmacies = JSON.parse(dataEl.textContent || '[]');
+
+    const infoWindow = new InfoWindow({
+        headerDisabled: true,
+        disableAutoPan: true
+    });
+
+    let pinnedMarker = null;
+    let hideTimer = null;
+
+    function cancelHide() {
+        if (hideTimer) {
+            clearTimeout(hideTimer);
+            hideTimer = null;
+        }
     }
 
-    fetch('/submit', {
-        method: 'POST',
-        headers: {
-            'Content-Type': 'application/json'
-        },
-        body: JSON.stringify({ image_base64: imageBase64 })
-    })
-    .then(response => response.text())
-    .then(result => {
-        console.log("Server response:", result);
-        alert(result)
-        //alert("Image submitted successfully!");
-    })
-    .catch(error => {
-        console.error("Error submitting image:", error);
-        alert("Submission failed.");
+    function scheduleHide() {
+        cancelHide();
+        hideTimer = setTimeout(() => {
+            if (!pinnedMarker) {
+                infoWindow.close();
+            }
+        }, 200);
+    }
+
+    function buildPopupCard(p) {
+        const card = document.createElement('div');
+        card.className = 'custom-popup';
+
+        const textWrap = document.createElement('div');
+        const titleEl = document.createElement('div');
+        titleEl.className = 'popup-title';
+        titleEl.textContent = p.name || 'Pharmacy';
+
+        const addrEl = document.createElement('div');
+            addrEl.className = 'popup-address';
+            addrEl.textContent = p.address || '';
+
+            textWrap.append(titleEl, addrEl);
+
+            if (p.fee !== null && p.fee !== undefined && p.fee !== '') {
+                const feeEl = document.createElement('div');
+                feeEl.className = 'popup-fee';
+                const formattedFee = typeof p.fee === 'number'
+                    ? `$${p.fee.toFixed(2)}`
+                    : p.fee;
+                feeEl.textContent = p.fee_date
+                    ? `Fee: ${formattedFee} (${p.fee_date})`
+                    : `Fee: ${formattedFee}`;
+                textWrap.append(feeEl);
+            }
+        const linkEl = document.createElement('a');
+        linkEl.className = 'popup-btn';
+        linkEl.href = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${p.lat},${p.lng}`)}`;
+        linkEl.target = '_blank';
+        linkEl.rel = 'noopener noreferrer';
+        linkEl.title = '在 Google Maps 開啟';
+        linkEl.textContent = '↗';
+
+        card.append(textWrap, linkEl);
+
+        card.addEventListener('pointerenter', cancelHide);
+        card.addEventListener('pointerleave', scheduleHide);
+
+        return card;
+    }
+
+    function showPopup(marker, pharmacy, pin) {
+        cancelHide();
+        if (pin) {
+            pinnedMarker = marker;
+        }
+        infoWindow.setContent(buildPopupCard(pharmacy));
+        infoWindow.open({
+            map: innerMap,
+            anchor: marker,
+            shouldFocus: false
+        });
+    }
+
+    innerMap.addListener('click', (event) => {
+        if (event.placeId) {
+            event.stop();
+        }
+        pinnedMarker = null;
+        infoWindow.close();
     });
-});
 
- */
+    const list = pharmacies.length > 0
+        ? pharmacies
+        : [{ name: 'Pharmacy', address: '', lat: 43.59536, lng: -79.7856 }];
 
-/*
-})(); // The function is called immediately.
-*/
+    list.forEach((p) => {
+        const pinEl = createPinElement(p.fee);
+
+        const marker = new AdvancedMarkerElement({
+            map: innerMap,
+            position: { lat: Number(p.lat), lng: Number(p.lng) },
+            content: pinEl,
+            gmpClickable: true
+        });
+
+        pinEl.addEventListener('pointerenter', () => {
+            if (pinnedMarker && pinnedMarker !== marker) return;
+            showPopup(marker, p, false);
+        });
+        pinEl.addEventListener('pointerleave', scheduleHide);
+
+        marker.addEventListener('gmp-click', () => {
+            if (pinnedMarker === marker) {
+                pinnedMarker = null;
+                infoWindow.close();
+            } else {
+                showPopup(marker, p, true);
+            }
+        });
+    });
+}
+
+initPharmacyMap();

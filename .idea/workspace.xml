@@ -5,9 +5,28 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="8c3e316a-377f-427b-bfe4-49d82703f0ad" name="Changes" comment="">
+      <change afterPath="$PROJECT_DIR$/Back_End/Data/ontario_pharmacies_geocoded.csv" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Back_End/Ontario_Pharmacy_List_tidyup.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Data/OCPSearch_retail.csv" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/modules.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/modules.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/shelf/Uncommitted_changes_before_Checkout_at_12_26_2025_3_26_AM__Changes_.xml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/shelf/Uncommitted_changes_before_Checkout_at_12_26_2025_3_28_AM__Changes_.xml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/shelf/Uncommitted_changes_before_Checkout_at_12_27_2025_1_23_AM__Changes_.xml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/shelf/Uncommitted_changes_before_rebase__Changes_2.xml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/shelf/Uncommitted_changes_before_rebase__Changes_3.xml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/shelf/Uncommitted_changes_before_rebase__Changes_4.xml" beforeDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Back_End/pharmacy_list.py" beforeDir="false" afterPath="$PROJECT_DIR$/Back_End/pharmacy_list.py" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/Back_End/pharmacy_receipt.py" beforeDir="false" afterPath="$PROJECT_DIR$/Back_End/pharmacy_receipt.py" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/Back_End/pharmacy_receipt_byte.py" beforeDir="false" afterPath="$PROJECT_DIR$/Back_End/pharmacy_receipt_byte.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Data/Ontario_Pharmacy_Information.csv" beforeDir="false" afterPath="$PROJECT_DIR$/Data/Ontario_Pharmacy_Information_old.csv" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Data/Ontario_Pharmacy_Locations.csv" beforeDir="false" afterPath="$PROJECT_DIR$/Data/Ontario_Pharmacy_Locations_old.csv" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Data/Ontario_Pharmacy_Locations_cpy.csv" beforeDir="false" afterPath="$PROJECT_DIR$/Data/Ontario_Pharmacy_Locations_cpy_old.csv" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Front_End/client_websocket_both_rander.py" beforeDir="false" afterPath="$PROJECT_DIR$/Front_End/client_websocket_both_rander.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Front_End/static/css/main.css" beforeDir="false" afterPath="$PROJECT_DIR$/Front_End/static/css/main.css" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Front_End/static/js/imagePreviewWebSocket.js" beforeDir="false" afterPath="$PROJECT_DIR$/Front_End/static/js/imagePreviewWebSocket.js" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Front_End/templates/uploadImageWebSocket.html" beforeDir="false" afterPath="$PROJECT_DIR$/Front_End/templates/uploadImageWebSocket.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Testing_Range/pharmacy_list.py" beforeDir="false" afterPath="$PROJECT_DIR$/Testing_Range/pharmacy_list.py" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -60,61 +79,61 @@
   </component>
   <component name="NextEditCompletionFeaturesState">
     <decayedCancelled>
-      <entry key="MS100" value="1.0000191805019305" />
-      <entry key="MS500" value="1.1139126600796427" />
-      <entry key="S2" value="1.5809556749707214" />
-      <entry key="S5" value="1.8047429959324646" />
-      <entry key="S10" value="1.8971813485908084" />
-      <entry key="S30" value="2.01186792711776" />
-      <entry key="S60" value="2.204388655162384" />
-      <entry key="M2" value="2.914126723333198" />
-      <entry key="M5" value="10.687455782900967" />
-      <entry key="M10" value="29.976067886382445" />
-      <entry key="M15" value="50.905094173895435" />
-      <entry key="M30" value="105.8695545932927" />
-      <entry key="H1" value="176.5082258300764" />
-      <entry key="H2" value="248.92102149861537" />
-      <entry key="H4" value="308.3729826851759" />
-      <entry key="D1" value="380.17410104846357" />
-      <entry key="W1" value="395.3689106107251" />
+      <entry key="MS100" value="1.0" />
+      <entry key="MS500" value="1.0007865712679611" />
+      <entry key="S2" value="1.4926250040478264" />
+      <entry key="S5" value="2.9427499865116333" />
+      <entry key="S10" value="4.105875453313753" />
+      <entry key="S30" value="5.335082625233225" />
+      <entry key="S60" value="6.358995837116857" />
+      <entry key="M2" value="8.319027414535313" />
+      <entry key="M5" value="12.210552512717454" />
+      <entry key="M10" value="16.428644496234796" />
+      <entry key="M15" value="19.662677969284918" />
+      <entry key="M30" value="25.944800251710415" />
+      <entry key="H1" value="31.48416912331466" />
+      <entry key="H2" value="35.34955758366602" />
+      <entry key="H4" value="39.70081694132181" />
+      <entry key="D1" value="204.24888475740275" />
+      <entry key="W1" value="439.2933435613981" />
     </decayedCancelled>
     <decayedSelected>
       <entry key="MS100" value="0.0" />
-      <entry key="MS500" value="8.392557127899305E-68" />
-      <entry key="S2" value="1.702054948366558E-17" />
-      <entry key="S5" value="1.9606019516606718E-7" />
-      <entry key="S10" value="4.4278685071495424E-4" />
-      <entry key="S30" value="0.07621929108800932" />
-      <entry key="S60" value="0.27607841474481365" />
-      <entry key="M2" value="0.5254316461207893" />
-      <entry key="M5" value="0.7730618226792452" />
-      <entry key="M10" value="0.8842918510529072" />
-      <entry key="M15" value="0.9546049634772797" />
-      <entry key="M30" value="1.2318576186329817" />
-      <entry key="H1" value="1.7736957196174572" />
-      <entry key="H2" value="2.447092872253096" />
-      <entry key="H4" value="3.047388723965083" />
-      <entry key="D1" value="3.8070192878642897" />
-      <entry key="W1" value="3.971421380050441" />
+      <entry key="MS500" value="0.0" />
+      <entry key="S2" value="0.0" />
+      <entry key="S5" value="0.0" />
+      <entry key="S10" value="0.0" />
+      <entry key="S30" value="0.0" />
+      <entry key="S60" value="0.0" />
+      <entry key="M2" value="1.8013666209913018E-202" />
+      <entry key="M5" value="2.0055839452811967E-81" />
+      <entry key="M10" value="4.4783746440881905E-41" />
+      <entry key="M15" value="1.2610925153707118E-27" />
+      <entry key="M30" value="3.5511864495088855E-14" />
+      <entry key="H1" value="1.8845870562277536E-7" />
+      <entry key="H2" value="4.4067390632284695E-4" />
+      <entry key="H4" value="0.0258285491665984" />
+      <entry key="D1" value="1.8317282620497002" />
+      <entry key="W1" value="4.32092542219517" />
     </decayedSelected>
     <decayedShown>
-      <entry key="MS100" value="0.05671996091918705" />
-      <entry key="MS500" value="0.5900654981407164" />
-      <entry key="S2" value="1.2707775305809568" />
-      <entry key="S5" value="1.6404361235630018" />
-      <entry key="S10" value="1.8064972521845934" />
-      <entry key="S30" value="2.033445861550491" />
-      <entry key="S60" value="2.4107849619458848" />
-      <entry key="M2" value="3.372455837206273" />
-      <entry key="M5" value="11.418188985986866" />
-      <entry key="M10" value="30.834115032976204" />
-      <entry key="M15" value="51.84016341546833" />
-      <entry key="M30" value="107.08982349900293" />
-      <entry key="H1" value="178.27525246707177" />
-      <entry key="H2" value="251.36441686313694" />
-      <entry key="H4" value="311.4183932790625" />
-      <entry key="D1" value="383.98076700518004" />
-      <entry key="W1" value="399.34028083442354" />
+      <entry key="MS100" value="4.814389466430261E-9" />
+      <entry key="MS500" value="0.022349824319602692" />
+      <entry key="S2" value="0.833141626864579" />
+      <entry key="S5" value="2.54798332486198" />
+      <entry key="S10" value="3.8683731358749043" />
+      <entry key="S30" value="5.243412869252217" />
+      <entry key="S60" value="6.309423380668114" />
+      <entry key="M2" value="8.29082594333688" />
+      <entry key="M5" value="12.195217288470731" />
+      <entry key="M10" value="16.417804595737877" />
+      <entry key="M15" value="19.653782916384166" />
+      <entry key="M30" value="25.938803547697667" />
+      <entry key="H1" value="31.480517623526783" />
+      <entry key="H2" value="35.34794920645166" />
+      <entry key="H4" value="39.725509514908346" />
+      <entry key="D1" value="206.08016611044394" />
+      <entry key="W1" value="443.614164662852" />
     </decayedShown>
   </component>
   <component name="ProblemsViewState">
@@ -132,6 +151,8 @@
   "keyToString": {
     "DefaultHtmlFileTemplate": "HTML File",
     "JavaScript Debug.index.html.executor": "Run",
+    "JavaScript Debug.uploadImageWebSocket.html.executor": "Run",
+    "Python.Ontario_Pharmacy_List_tidyup.executor": "Run",
     "Python.Run Flask App.executor": "Run",
     "Python.add_pharmacy_drug.executor": "Run",
     "Python.add_pharmacy_drug_receipt.executor": "Run",
@@ -167,7 +188,7 @@
     "RunOnceActivity.typescript.service.memoryLimit.init": "true",
     "SHARE_PROJECT_CONFIGURATION_FILES": "true",
     "git-widget-placeholder": "main",
-    "last_opened_file_path": "C:/Users/kelvi/PycharmProjects/PharmaCompare/Back_End",
+    "last_opened_file_path": "C:/Users/kelvi/PycharmProjects/PharmaCompare/Back_End/Data",
     "node.js.detected.package.eslint": "true",
     "node.js.detected.package.jshint": "true",
     "node.js.detected.package.tslint": "true",
@@ -182,6 +203,8 @@
 }]]></component>
   <component name="RecentsManager">
     <key name="CopyFile.RECENT_KEYS">
+      <recent name="C:\Users\kelvi\PycharmProjects\PharmaCompare\Back_End\Data" />
+      <recent name="C:\Users\kelvi\PycharmProjects\PharmaCompare\Data" />
       <recent name="C:\Users\kelvi\PycharmProjects\PharmaCompare\Back_End" />
       <recent name="C:\Users\kelvi\PycharmProjects\PharmaCompare\Front_End" />
     </key>
@@ -422,7 +445,8 @@
       <workItem from="1754267773347" duration="891000" />
       <workItem from="1755902280028" duration="67000" />
       <workItem from="1756149089168" duration="453000" />
-      <workItem from="1798245738569" duration="13283000" />
+      <workItem from="1798245738569" duration="13899000" />
+      <workItem from="1798303397937" duration="23902000" />
     </task>
     <servers />
   </component>
@@ -506,8 +530,8 @@
   <component name="com.intellij.coverage.CoverageDataManagerImpl">
     <SUITE FILE_PATH="coverage/PharmaCompare$server_fastapi.coverage" NAME="server_fastapi Coverage Results" MODIFIED="1752279905081" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$/Testing_Range" />
     <SUITE FILE_PATH="coverage/PharmaCompare$client_local_websocket.coverage" NAME="client_local_websocket Coverage Results" MODIFIED="1752341009592" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$/Testing_Range" />
-    <SUITE FILE_PATH="coverage/PharmaCompare$Run_Flask_App.coverage" NAME="Run Flask App Coverage Results" MODIFIED="1751931543747" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="C:\Users\kelvi\PycharmProjects\PharmaCompare\Testing_Range" />
-    <SUITE FILE_PATH="coverage/PharmaCompare$pharmacy_list.coverage" NAME="pharmacy_list Coverage Results" MODIFIED="1748190674079" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$/Testing Range" />
+    <SUITE FILE_PATH="coverage/PharmaCompare$Run_Flask_App.coverage" NAME="Run Flask App Coverage Results" MODIFIED="1798304691431" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="C:\Users\kelvi\PycharmProjects\PharmaCompare\Testing_Range" />
+    <SUITE FILE_PATH="coverage/PharmaCompare$pharmacy_list.coverage" NAME="pharmacy_list Coverage Results" MODIFIED="1798437314103" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$/Back_End" />
     <SUITE FILE_PATH="coverage/PharmaCompare$pharmacy_receipt_file.coverage" NAME="pharmacy_receipt_file Coverage Results" MODIFIED="1749601663545" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$/Testing_Range" />
     <SUITE FILE_PATH="coverage/PharmaCompare$client.coverage" NAME="client Coverage Results" MODIFIED="1752278108704" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$/Testing_Range" />
     <SUITE FILE_PATH="coverage/PharmaCompare$pharmacy_list__1_.coverage" NAME="pharmacy_list (1) Coverage Results" MODIFIED="1747804554314" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$/Testing Range" />
@@ -516,14 +540,15 @@
     <SUITE FILE_PATH="coverage/PharmaCompare$textract_test.coverage" NAME="textract_test Coverage Results" MODIFIED="1746999878673" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$" />
     <SUITE FILE_PATH="coverage/PharmaCompare$server.coverage" NAME="server Coverage Results" MODIFIED="1751315657533" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$/Testing_Range" />
     <SUITE FILE_PATH="coverage/PharmaCompare$app.coverage" NAME="app Coverage Results" MODIFIED="1748886577201" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$/Testing_Range" />
+    <SUITE FILE_PATH="coverage/PharmaCompare$Ontario_Pharmacy_List_tidyup.coverage" NAME="Ontario_Pharmacy_List_tidyup Coverage Results" MODIFIED="1798434820033" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$/Back_End" />
     <SUITE FILE_PATH="coverage/PharmaCompare$client_local.coverage" NAME="client_local Coverage Results" MODIFIED="1752276365994" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$/Testing_Range" />
     <SUITE FILE_PATH="coverage/PharmaCompare$textcract_blocks.coverage" NAME="textcract_blocks Coverage Results" MODIFIED="1747277164763" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$/Testing Range" />
     <SUITE FILE_PATH="coverage/PharmaCompare$websockettest__1_.coverage" NAME="websockettest (1) Coverage Results" MODIFIED="1750299700872" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$/Testing_Range" />
     <SUITE FILE_PATH="coverage/PharmaCompare$mongodb_test.coverage" NAME="mongodb_test Coverage Results" MODIFIED="1748630022978" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$/Testing Range" />
     <SUITE FILE_PATH="coverage/PharmaCompare$websockettest.coverage" NAME="websockettest Coverage Results" MODIFIED="1750299885682" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$/Testing_Range" />
     <SUITE FILE_PATH="coverage/PharmaCompare$mongodb_text_pharmacy_receipt.coverage" NAME="mongodb_text_pharmacy_receipt Coverage Results" MODIFIED="1749659832496" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$/Testing_Range" />
-    <SUITE FILE_PATH="coverage/PharmaCompare$client_websocket_both_rander.coverage" NAME="client_websocket_both_rander Coverage Results" MODIFIED="1798259160664" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$/Front_End" />
-    <SUITE FILE_PATH="coverage/PharmaCompare$pharmacy_receipt_byte.coverage" NAME="pharmacy_receipt_byte Coverage Results" MODIFIED="1798261060080" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$/Back_End" />
+    <SUITE FILE_PATH="coverage/PharmaCompare$client_websocket_both_rander.coverage" NAME="client_websocket_both_rander Coverage Results" MODIFIED="1798311866857" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$/Front_End" />
+    <SUITE FILE_PATH="coverage/PharmaCompare$pharmacy_receipt_byte.coverage" NAME="pharmacy_receipt_byte Coverage Results" MODIFIED="1798437572947" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$/Back_End" />
     <SUITE FILE_PATH="coverage/PharmaCompare$textcrat_test.coverage" NAME="textcrat_test Coverage Results" MODIFIED="1747275851541" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$/Testing Range" />
     <SUITE FILE_PATH="coverage/PharmaCompare$loginIAM_test.coverage" NAME="loginIAM test Coverage Results" MODIFIED="1736731396245" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$/Testing Range" />
     <SUITE FILE_PATH="coverage/PharmaCompare$flask_test.coverage" NAME="flask_test Coverage Results" MODIFIED="1748826660966" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$/Testing Range" />

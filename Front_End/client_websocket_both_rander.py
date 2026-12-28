@@ -27,7 +27,7 @@ def index():
             image_data = f'data:{image_type};base64,{image_encoded}'
 
     pharmacies = []
-    for doc in collection.find({}, {"pharmacy name": 1, "pharmacy address": 1, "location": 1}):
+    for doc in collection.find({}, {"pharmacy name": 1, "pharmacy address": 1, "location": 1, "fee": 1,"fee date": 1}):
         loc = doc.get("location")
         if not isinstance(loc, dict):
             continue
@@ -40,9 +40,14 @@ def index():
         else:
             continue
 
+        fee_date = doc.get("fee date")
+        fee_date_str = fee_date.strftime("%Y-%m-%d") if fee_date else ""
+
         pharmacies.append({
             "name": doc.get("pharmacy name", "Pharmacy"),
             "address": doc.get("pharmacy address", ""),
+            "fee": doc.get("fee"),  # ← 加上這裡
+            "fee_date": fee_date_str,
             "lat": lat,
             "lng": lng,
         })

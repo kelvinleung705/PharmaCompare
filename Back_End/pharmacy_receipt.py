@@ -489,15 +489,17 @@ class pharmacy_receipt:
 
                 if has_digit and len(english_chars) > len(formatted_line) // 2:
                     geo = self.normalize_address(clean)
-                    if not geo:
+                    if geo is None:
                         continue
-
-                    formatted_address = geo["formatted_address"]
-                    if self.pharmacy_address is None or len(formatted_address) > len(self.pharmacy_address):
+                    formatted_address = geo.get("formatted_address", "")
+                    if not formatted_address:
+                        continue
+                    if self.pharmacy_address is None or len(formatted_address) >= len(self.pharmacy_address):
                         print("CP1:", geo)
                         temp_pharmacy_ident_name = pharmacy_list_obj.check_pharmacy_address_list(
                             geo["street_number"],
                             geo["postal_code"],
+                            geo['street_name'],
                             receipt_text,
                         )
                         if temp_pharmacy_ident_name:
@@ -508,6 +510,8 @@ class pharmacy_receipt:
                             self.lat = geo.get("lat")  # <--- ADD THIS
                             self.lng = geo.get("lng")  # <--- ADD THIS
                             print("address found")
+
+
 
             if self.pharmacy_address is None:
                 self.valid = False

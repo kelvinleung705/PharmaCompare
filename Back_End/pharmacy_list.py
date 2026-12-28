@@ -11,19 +11,19 @@ class pharmacy_list:
 
     def get_pharmacy_address_list(self):
         BASE_DIR = os.path.dirname(os.path.abspath(__file__))
-        csv_path = os.path.join(BASE_DIR, '..', 'Data', 'Ontario_Pharmacy_Information.csv')
+        csv_path = os.path.join(BASE_DIR, '..', 'Data', 'ontario_pharmacies_geocoded.csv')
         self.pharmacy_address_list = []
         with open(csv_path, mode='r', encoding='utf-8-sig') as file:
             csvFile = csv.reader(file)
             title_line = next(csvFile)
             for lines in csvFile:
-                # [0: ident, 1: name, 2: formatted_address, 3: ADDRESS_LINE_1, 4: POSTAL_CODE]
+                # [0: ident, 1: name, 2: STREET_NUMBER, 3: ADDRESS_LINE_1, 4: POSTAL_CODE]
                 self.pharmacy_address_list.append([
-                    lines[3],
-                    lines[4],
-                    lines[11],
+                    lines[0],
+                    lines[1],
+                    lines[9],
+                    lines[10],
                     lines[5],
-                    lines[8],
                 ])
 
     def check_pharmacy_address_list(
@@ -35,31 +35,37 @@ class pharmacy_list:
     ):
         target_postal = re.sub(r'\s+', '', str(postal_code)).upper()
         target_num = str(street_number).strip()
+        if not target_postal or not target_num:
+            return None
 
         suffixes = {
-            "RD", "ROAD", "ST", "STREET", "AVE", "AVENUE", "BLVD", "BOULEVARD",
-            "DR", "DRIVE", "WAY", "CRT", "COURT", "LN", "LANE", "N", "S", "E", "W"
+            "RD", "ROAD", "ST", "STREET", "AVE", "AVENUE", "AV", "BLVD", "BOULEVARD",
+            "DR", "DRIVE", "WAY", "CRT", "COURT", "LN", "LANE",
+            "N", "S", "E", "W", "NORTH", "SOUTH", "EAST", "WEST", "CRESCENT"
         }
         target_words = {
-            w for w in re.findall(r'[A-Z]+', str(street_name).upper())
+            w for w in re.findall(r'[A-Z0-9]+', str(street_name).upper())
             if w not in suffixes
         }
 
         matches = []
         for entry in self.pharmacy_address_list:
-            ident, name, _, addr_line_1, csv_postal_raw = entry
+            ident, name, csv_street_number, csv_street_name, csv_postal_raw = entry
 
             csv_postal = re.sub(r'\s+', '', str(csv_postal_raw)).upper()
             if csv_postal != target_postal:
                 continue
 
-            m = re.search(r'(?:^|\s|-)(\d+)\s+[A-Za-z]', str(addr_line_1).strip())
-            csv_num = m.group(1) if m else ""
-            if csv_num != target_num:
-                continue
 
             # Street-name check goes right here, after postal code and street number match
-            csv_words = set(re.findall(r'[A-Z]+', str(addr_line_1).upper()))
+            csv_num = str(csv_street_number).strip()
+            if not csv_num or csv_num != target_num:
+                continue
+
+            csv_words = {
+                w for w in re.findall(r'[A-Z0-9]+', str(csv_street_name).upper())
+                if w not in suffixes
+            }
             if target_words and not (target_words & csv_words):
                 continue
 
@@ -103,7 +109,7 @@ class pharmacy_list:
 
     def check_pharmacy(self) -> list[list[str]]:
         BASE_DIR = os.path.dirname(os.path.abspath(__file__))
-        csv_path = os.path.join(BASE_DIR, '..', 'Data', 'Ontario_Pharmacy_Information.csv')
+        csv_path = os.path.join(BASE_DIR, '..', 'Data', 'ontario_pharmacies_geocoded.csv')
         pharmacy_list = []
         with open('csv_path', mode='r', encoding='utf-8-sig') as file:
             csvFile = csv.reader(file)
@@ -133,7 +139,7 @@ class pharmacy_list:
 
     def update_pharmacy_list(self) -> list[list[str]]:
         BASE_DIR = os.path.dirname(os.path.abspath(__file__))
-        csv_path = os.path.join(BASE_DIR, 'Data', 'Ontario_Pharmacy_Information.csv')
+        csv_path = os.path.join(BASE_DIR, 'Data', 'ontario_pharmacies_geocoded.csv')
         pharmacy_list = []
         with open(csv_path, mode='r', encoding='utf-8-sig') as file:
             csvFile = csv.reader(file)
