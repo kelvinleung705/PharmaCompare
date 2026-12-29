@@ -1,8 +1,9 @@
-from flask import Flask, render_template, request
+from flask import Flask, render_template, request, jsonify
 from pymongo import MongoClient
 from urllib.parse import quote_plus
 import base64
 import os
+import re
 from dotenv import load_dotenv
 
 load_dotenv()
@@ -12,7 +13,8 @@ app = Flask(__name__)
 mongo_user = os.getenv("MongoDB_Username")
 mongo_pass = os.getenv("MongoDB_Password")
 client = MongoClient(f"mongodb+srv://{mongo_user}:{mongo_pass}@pharmacomparedata1.tu3p29k.mongodb.net/?retryWrites=true&w=majority")
-collection = client["Drug_Price"]["pharmacy_drug_list"]
+pharmacy_collection = client["Drug_Price"]["pharmacy_drug_list"]
+drug_catalog_collection = client["Drug_Price"]["drug_catalog"]
 
 @app.route('/', methods=['POST', 'GET'])
 def index():
@@ -27,7 +29,7 @@ def index():
             image_data = f'data:{image_type};base64,{image_encoded}'
 
     pharmacies = []
-    for doc in collection.find({}, {"pharmacy name": 1, "pharmacy address": 1, "location": 1, "fee": 1,"fee date": 1}):
+    for doc in pharmacy_collection.find({}, {"pharmacy name": 1, "pharmacy address": 1, "location": 1, "fee": 1,"fee date": 1}):
         loc = doc.get("location")
         if not isinstance(loc, dict):
             continue
@@ -58,6 +60,55 @@ def index():
         google_map_api=google_geocoding_api_key,
         pharmacies=pharmacies,
     )
+
+@app.route('/api/search_drugs', methods=['GET'])
+def search_drugs():
+    query = request.args.get('q', '').strip()
+    search_by = request.args.get('by', 'all')
+
+    if not query:
+        return jsonify([])
+
+    # Escape special regex characters for safe searching
+    safe_query = re.escape(query)
+    regex_filter = {"$regex": safe_query, "$options": "i"}
+
+    if search_by == 'din':
+        mongo_filter = {"din": regex_filter}
+    elif search_by == 'brand_name':
+        mongo_filter = {"brand_name": regex_filter}
+    elif search_by == 'drug_code':
+        # drug_code is stored as a number (e.g., 9268) in your MongoDB
+        if query.isdigit():
+            mongo_filter = {"drug_code": int(query)}
+        else:
+            return jsonify([])
+    elif search_by == 'ingredient':
+        mongo_filter = {"ingredients_text": regex_filter}
+    else:  # 'all'
+        or_conditions = [
+            {"din": regex_filter},
+            {"brand_name": regex_filter},
+            {"ingredients_text": regex_filter}
+        ]
+        if query.isdigit():
+            or_conditions.append({"drug_code": int(query)})
+        mongo_filter = {"$or": or_conditions}
+
+    # Exclude _id (ObjectId cannot be directly converted to JSON) and limit to 20 results
+    projection = {
+        "_id": 0,
+        "din": 1,
+        "brand_name": 1,
+        "company_name": 1,
+        "drug_code": 1,
+        "ingredients_text": 1
+    }
+
+    results = list(drug_catalog_collection.find(mongo_filter, projection).limit(20))
+    for drug in results:
+        print(drug)
+    return jsonify(results)
 
 
 if __name__ == "__main__":

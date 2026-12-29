@@ -174,9 +174,42 @@ function createPinElement(fee) {
     }
     return el;
 }
+function getDistanceKm(lat1, lng1, lat2, lng2) {
+    const R = 6371;
+    const toRad = (deg) => (deg * Math.PI) / 180;
+    const dLat = toRad(lat2 - lat1);
+    const dLng = toRad(lng2 - lng1);
+    const a =
+        Math.sin(dLat / 2) ** 2 +
+        Math.cos(toRad(lat1)) * Math.cos(toRad(lat2)) * Math.sin(dLng / 2) ** 2;
+    return R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+}
+
+function getNumericPrice(fee) {
+    if (fee === null || fee === undefined || fee === '') {
+        return Number.POSITIVE_INFINITY;
+    }
+    const num = Number(fee);
+    return Number.isNaN(num) ? Number.POSITIVE_INFINITY : num;
+}
+
+function getNumericFee(fee) {
+    if (fee === null || fee === undefined || fee === '') {
+        return Number.POSITIVE_INFINITY;
+    }
+    const num = Number(fee);
+    return Number.isNaN(num) ? Number.POSITIVE_INFINITY : num;
+}
+
+
 async function initPharmacyMap() {
     const mapEl = document.getElementById('pharmacyMap');
     const dataEl = document.getElementById('pharmaciesData');
+    const listEl = document.getElementById('pharmacyList');
+    const filterEl = document.getElementById('distanceFilter');
+    const useLocationBtn = document.getElementById('useLocationBtn');
+    const locationStatusEl = document.getElementById('locationStatus');
+
     if (!mapEl || !dataEl) return;
 
     await customElements.whenDefined('gmp-map');
@@ -186,13 +219,14 @@ async function initPharmacyMap() {
     const { AdvancedMarkerElement } = await google.maps.importLibrary('marker');
 
     const pharmacies = JSON.parse(dataEl.textContent || '[]');
-
     const infoWindow = new InfoWindow({
         headerDisabled: true,
         disableAutoPan: true
     });
 
+    let referenceLocation = { lat: 43.6532, lng: -79.3832 };
     let pinnedMarker = null;
+    let activeIndex = null;
     let hideTimer = null;
 
     function cancelHide() {
@@ -221,22 +255,23 @@ async function initPharmacyMap() {
         titleEl.textContent = p.name || 'Pharmacy';
 
         const addrEl = document.createElement('div');
-            addrEl.className = 'popup-address';
-            addrEl.textContent = p.address || '';
+        addrEl.className = 'popup-address';
+        addrEl.textContent = p.address || '';
 
-            textWrap.append(titleEl, addrEl);
+        textWrap.append(titleEl, addrEl);
 
-            if (p.fee !== null && p.fee !== undefined && p.fee !== '') {
-                const feeEl = document.createElement('div');
-                feeEl.className = 'popup-fee';
-                const formattedFee = typeof p.fee === 'number'
-                    ? `$${p.fee.toFixed(2)}`
-                    : p.fee;
-                feeEl.textContent = p.fee_date
-                    ? `Fee: ${formattedFee} (${p.fee_date})`
-                    : `Fee: ${formattedFee}`;
-                textWrap.append(feeEl);
-            }
+        if (p.fee !== null && p.fee !== undefined && p.fee !== '') {
+            const feeEl = document.createElement('div');
+            feeEl.className = 'popup-fee';
+            const formattedFee = typeof p.fee === 'number'
+                ? `$${p.fee.toFixed(2)}`
+                : p.fee;
+            feeEl.textContent = p.fee_date
+                ? `Fee: ${formattedFee} (${p.fee_date})`
+                : `Fee: ${formattedFee}`;
+            textWrap.append(feeEl);
+        }
+
         const linkEl = document.createElement('a');
         linkEl.className = 'popup-btn';
         linkEl.href = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${p.lat},${p.lng}`)}`;
@@ -246,17 +281,30 @@ async function initPharmacyMap() {
         linkEl.textContent = '↗';
 
         card.append(textWrap, linkEl);
-
         card.addEventListener('pointerenter', cancelHide);
         card.addEventListener('pointerleave', scheduleHide);
 
         return card;
     }
 
-    function showPopup(marker, pharmacy, pin) {
+    function highlightSidebarCard(index, scrollIntoView = false) {
+        activeIndex = index;
+        if (!listEl) return;
+
+        listEl.querySelectorAll('.pharmacy-card').forEach((card) => {
+            const isMatch = Number(card.dataset.index) === index;
+            card.classList.toggle('active', isMatch);
+            if (isMatch && scrollIntoView) {
+                card.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+            }
+        });
+    }
+
+    function showPopup(marker, pharmacy, pin, index) {
         cancelHide();
         if (pin) {
             pinnedMarker = marker;
+            highlightSidebarCard(index, true);
         }
         infoWindow.setContent(buildPopupCard(pharmacy));
         infoWindow.open({
@@ -271,16 +319,18 @@ async function initPharmacyMap() {
             event.stop();
         }
         pinnedMarker = null;
+        activeIndex = null;
         infoWindow.close();
+        highlightSidebarCard(null, false);
     });
 
     const list = pharmacies.length > 0
         ? pharmacies
         : [{ name: 'Pharmacy', address: '', lat: 43.59536, lng: -79.7856 }];
 
-    list.forEach((p) => {
+    // 將每個藥局資料與對應的地圖 marker 一起保存
+    const entries = list.map((p, index) => {
         const pinEl = createPinElement(p.fee);
-
         const marker = new AdvancedMarkerElement({
             map: innerMap,
             position: { lat: Number(p.lat), lng: Number(p.lng) },
@@ -290,18 +340,244 @@ async function initPharmacyMap() {
 
         pinEl.addEventListener('pointerenter', () => {
             if (pinnedMarker && pinnedMarker !== marker) return;
-            showPopup(marker, p, false);
+            showPopup(marker, p, false, index);
         });
         pinEl.addEventListener('pointerleave', scheduleHide);
 
         marker.addEventListener('gmp-click', () => {
             if (pinnedMarker === marker) {
                 pinnedMarker = null;
+                activeIndex = null;
                 infoWindow.close();
+                highlightSidebarCard(null, false);
             } else {
-                showPopup(marker, p, true);
+                showPopup(marker, p, true, index);
             }
         });
+
+        return { pharmacy: p, marker, index };
+    });
+
+    function renderPharmacyList() {
+        if (!listEl) return;
+
+        const withDistance = entries.map((entry) => ({
+            ...entry,
+            distanceKm: getDistanceKm(
+                referenceLocation.lat,
+                referenceLocation.lng,
+                Number(entry.pharmacy.lat),
+                Number(entry.pharmacy.lng)
+            )
+        }));
+
+        // 步驟 1：先依距離由近到遠排序，方便篩選出最近的藥局
+        withDistance.sort((a, b) => a.distanceKm - b.distanceKm);
+
+        const filterMode = filterEl ? filterEl.value : 'nearest_10';
+        let nearest = withDistance;
+
+        if (filterMode === 'nearest_5') {
+            nearest = withDistance.slice(0, 5);
+        } else if (filterMode === 'nearest_10') {
+            nearest = withDistance.slice(0, 10);
+        } else if (filterMode === 'km_10') {
+            nearest = withDistance.filter((item) => item.distanceKm <= 10);
+        } else if (filterMode === 'km_25') {
+            nearest = withDistance.filter((item) => item.distanceKm <= 25);
+        }
+        const keptIndexes = new Set(nearest.map((item) => item.index));
+        const filteredOut = withDistance.filter((item) => !keptIndexes.has(item.index));
+        // 步驟 2：將篩選出的最近藥局依價格（fee）由低到高排序，價格相同時以距離較近者優先
+        nearest.sort((a, b) => {
+            const feeDiff = getNumericFee(a.pharmacy.fee) - getNumericFee(b.pharmacy.fee);
+            if (feeDiff !== 0) return feeDiff;
+            return a.distanceKm - b.distanceKm;
+        });
+
+        listEl.innerHTML = '';
+
+        if (nearest.length === 0) {
+            const emptyEl = document.createElement('li');
+            emptyEl.className = 'pharmacy-empty';
+            emptyEl.textContent = 'No pharmacies found within this range.';
+            listEl.appendChild(emptyEl);
+            return;
+        }
+
+        nearest.forEach(({ pharmacy, marker, index, distanceKm }) => {
+            const li = document.createElement('li');
+            li.className = 'pharmacy-card';
+            li.dataset.index = index;
+            if (activeIndex === index) {
+                li.classList.add('active');
+            }
+
+            const infoDiv = document.createElement('div');
+            infoDiv.className = 'pharmacy-card-info';
+
+            const nameDiv = document.createElement('div');
+            nameDiv.className = 'pharmacy-card-name';
+            nameDiv.textContent = pharmacy.name || 'Pharmacy';
+
+            const addrDiv = document.createElement('div');
+            addrDiv.className = 'pharmacy-card-address';
+            addrDiv.textContent = pharmacy.address || 'Address unavailable';
+
+            const metaDiv = document.createElement('div');
+            metaDiv.className = 'pharmacy-card-meta';
+            metaDiv.textContent = `${distanceKm.toFixed(1)} km away`;
+
+            infoDiv.append(nameDiv, addrDiv, metaDiv);
+
+            const priceSpan = document.createElement('span');
+            priceSpan.className = 'pharmacy-card-price';
+            if (pharmacy.fee !== null && pharmacy.fee !== undefined && pharmacy.fee !== '') {
+                priceSpan.textContent = typeof pharmacy.fee === 'number'
+                    ? `$${pharmacy.fee.toFixed(2)}`
+                    : pharmacy.fee;
+            } else {
+                priceSpan.textContent = 'N/A';
+                priceSpan.classList.add('no-fee');
+            }
+
+            li.append(infoDiv, priceSpan);
+
+            li.addEventListener('click', () => {
+                const pos = { lat: Number(pharmacy.lat), lng: Number(pharmacy.lng) };
+                innerMap.panTo(pos);
+                if (innerMap.getZoom() < 12) {
+                    innerMap.setZoom(12);
+                }
+                showPopup(marker, pharmacy, true, index);
+            });
+
+            listEl.appendChild(li);
+        });
+    }
+
+    function requestUserLocation() {
+        if (!navigator.geolocation) {
+            if (locationStatusEl) {
+                locationStatusEl.textContent = 'Geolocation not supported; using Toronto center.';
+            }
+            return;
+        }
+
+        if (locationStatusEl) {
+            locationStatusEl.textContent = 'Finding your location...';
+        }
+
+        navigator.geolocation.getCurrentPosition(
+            (position) => {
+                referenceLocation = {
+                    lat: position.coords.latitude,
+                    lng: position.coords.longitude
+                };
+                innerMap.panTo(referenceLocation);
+                if (locationStatusEl) {
+                    locationStatusEl.textContent = 'Sorted by lowest fee near your location';
+                }
+                renderPharmacyList();
+            },
+            () => {
+                if (locationStatusEl) {
+                    locationStatusEl.textContent = 'Location permission denied; using Toronto center.';
+                }
+                renderPharmacyList();
+            },
+            { enableHighAccuracy: false, timeout: 8000 }
+        );
+    }
+
+    if (filterEl) {
+        filterEl.addEventListener('change', renderPharmacyList);
+    }
+    if (useLocationBtn) {
+        useLocationBtn.addEventListener('click', requestUserLocation);
+    }
+
+    // 先用預設中心點立即渲染清單，再嘗試取得使用者目前定位
+    renderPharmacyList();
+    requestUserLocation();
+}
+
+    function getPharmaciesInMapArea() {
+        const bounds = innerMap.getBounds();
+        if (!bounds) {
+            return { inMapArea: [], outsideMapArea: [] };
+        }
+
+        const inMapArea = [];
+        const outsideMapArea = [];
+
+        entries.forEach((entry) => {
+            const pos = {
+                lat: Number(entry.pharmacy.lat),
+                lng: Number(entry.pharmacy.lng)
+            };
+            if (bounds.contains(pos)) {
+                inMapArea.push(entry);
+            } else {
+                outsideMapArea.push(entry);
+            }
+        });
+
+    return { inMapArea, outsideMapArea };
+}
+
+const searchInput = document.getElementById('drugSearchInput');
+const searchBySelect = document.getElementById('searchBy');
+const resultsList = document.getElementById('drugResults');
+const selectedDrugDiv = document.getElementById('selectedDrug');
+
+let debounceTimer = null;
+
+if (searchInput) {
+    searchInput.addEventListener('input', () => {
+        const query = searchInput.value.trim();
+        const searchBy = searchBySelect ? searchBySelect.value : 'all';
+
+        // Clear any ongoing timer (debounce so it doesn't query on every single keystroke)
+        clearTimeout(debounceTimer);
+
+        if (!query) {
+            resultsList.innerHTML = '';
+            resultsList.hidden = true;
+            return;
+        }
+
+        debounceTimer = setTimeout(async () => {
+            try {
+                // *** THIS IS THE LINE THAT CALLS def search_drugs() ***
+                const url = `/api/search_drugs?q=${encodeURIComponent(query)}&by=${encodeURIComponent(searchBy)}`;
+                const response = await fetch(url);
+                const drugs = await response.json();
+
+                // Display the results in the dropdown list
+                resultsList.innerHTML = '';
+                if (drugs.length === 0) {
+                    const li = document.createElement('li');
+                    li.textContent = 'No matching drugs found.';
+                    resultsList.appendChild(li);
+                } else {
+                    drugs.forEach((drug) => {
+                        const li = document.createElement('li');
+                        li.textContent = `${drug.brand_name} (DIN: ${drug.din || 'N/A'}) - ${drug.company_name || ''}`;
+                        li.addEventListener('click', () => {
+                            // When user selects a drug
+                            selectedDrugDiv.hidden = false;
+                            selectedDrugDiv.textContent = `Selected: ${drug.brand_name} (${drug.din})`;
+                            resultsList.hidden = true;
+                        });
+                        resultsList.appendChild(li);
+                    });
+                }
+                resultsList.hidden = false;
+            } catch (err) {
+                console.error("Failed to search drugs:", err);
+            }
+        }, 300); // 300ms delay after typing
     });
 }
 

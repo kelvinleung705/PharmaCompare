@@ -10,15 +10,6 @@
             font-family: sans-serif;
         }
 
-        gmp-map {
-            display: block;
-            height: 400px;
-            width: 100%;
-            margin-top: 30px;
-            border: 1px solid #ccc;
-            border-radius: 8px;
-        }
-
         .image-preview-area {
             margin: 20px 0;
             min-height: 100px;
@@ -50,15 +41,69 @@
 
         <img id="preview" style="display:none;" />
 
-        <script src="{{ url_for('static', filename='js/imagePreviewWebSocket.js') }}" defer></script>
         {% if image_data %}
             <h2>Server-processed Preview (After Upload):</h2>
             <img src="{{ image_data }}" style="max-width: 500px; margin-top: 20px;">
         {% endif %}
-    <div>
-        <gmp-map id="pharmacyMap" center="43.6532, -79.3832" zoom="10" map-id="DEMO_MAP_ID"></gmp-map>
+
+        <div class="map-layout">
+            <div class="map-wrapper">
+                <gmp-map id="pharmacyMap" center="43.6532, -79.3832" zoom="10" map-id="DEMO_MAP_ID"></gmp-map>
+            </div>
+            <aside class="pharmacy-sidebar">
+                <div class="drug-search-container">
+                    <div class="search-controls">
+                        <!-- Pull-down to choose search field -->
+                        <select id="searchBy">
+                            <option value="all">All Fields</option>
+                            <option value="din">DIN</option>
+                            <option value="brand_name">Brand Name</option>
+                            <option value="drug_code">Drug Code</option>
+                            <option value="ingredient">Ingredient</option>
+                        </select>
+
+                        <!-- Search input -->
+                        <input
+                                type="drugSearch"
+                                id="drugSearchInput"
+                                placeholder="Type DIN, brand name, drug code, or ingredient..."
+                                autocomplete="off"
+                        />
+                    </div>
+
+                    <!-- Pull-down list of matching drugs from MongoDB -->
+                    <ul id="drugResults" class="drug-results" hidden></ul>
+                    <!-- Displays the drug you clicked/selected -->
+                    <div id="selectedDrug" class="selected-drug" hidden></div>
+                </div>
+                <div class="sidebar-header">
+                    <h2>Nearest Pharmacies (Lowest Fee)</h2>
+                    <div class="sidebar-controls">
+                        <button type="button" id="useLocationBtn" class="location-btn">
+                            Use My Location
+                        </button>
+                        <select id="distanceFilter" class="distance-filter" aria-label="Filter nearest pharmacies">
+                            <option value="nearest_10" selected>Nearest 10</option>
+                            <option value="nearest_5">Nearest 5</option>
+                            <option value="km_10">Within 10 km</option>
+                            <option value="km_25">Within 25 km</option>
+                            <option value="all">All Pharmacies</option>
+                        </select>
+                    </div>
+                    <p id="locationStatus" class="location-status">
+                        Showing distances from Toronto center
+                    </p>
+                </div>
+
+                <ul id="pharmacyList" class="pharmacy-list"></ul>
+            </aside>
+
+
+        </div>
     </div>
+
     <script id="pharmaciesData" type="application/json">
         {{ pharmacies | tojson }}
     </script>
+    <script src="{{ url_for('static', filename='js/imagePreviewWebSocket.js') }}" defer></script>
 {% endblock %}

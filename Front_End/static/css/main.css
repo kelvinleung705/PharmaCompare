@@ -15,73 +15,246 @@ th, td {
 }
 /* 彈出卡片樣式 */
 /* 自訂圖釘：滑鼠移上去稍微放大 */
-    .pharmacy-pin-el {
-            cursor: pointer;
-            transition: transform 0.15s ease;
-            transform-origin: bottom center;
-        }
+.pharmacy-pin-el {
+    cursor: pointer;
+    transition: transform 0.15s ease;
+    transform-origin: bottom center;
+}
 
-        .pharmacy-pin-el:hover {
-            transform: scale(1.15);
-        }
+.pharmacy-pin-el:hover {
+    transform: scale(1.15);
+}
 
-        /* 價格標籤專屬樣式（像 $8.83 的圓角膠囊） */
-        .pharmacy-price-badge {
-            background: #ea4335;
-            color: #ffffff;
-            font-size: 13px;
-            font-weight: 700;
-            padding: 4px 9px;
-            border-radius: 999px;
-            border: 2px solid #ffffff;
-            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
-            white-space: nowrap;
-            transform-origin: center;
-        }
+/* 價格標籤專屬樣式（像 $8.83 的圓角膠囊） */
+.pharmacy-price-badge {
+    background: #ea4335;
+    color: #ffffff;
+    font-size: 13px;
+    font-weight: 700;
+    padding: 4px 9px;
+    border-radius: 999px;
+    border: 2px solid #ffffff;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
+    white-space: nowrap;
+    transform-origin: center;
+}
 
-        .custom-popup {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 14px;
-            padding: 6px 10px;
-            min-width: 240px;
-            font-family: sans-serif;
-        }
+.custom-popup {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    padding: 6px 10px;
+    min-width: 240px;
+    font-family: sans-serif;
+}
 
-        .popup-title {
-            font-size: 16px;
-            font-weight: 700;
-            color: #1f2937;
-            margin-bottom: 4px;
-        }
+.popup-title {
+    font-size: 16px;
+    font-weight: 700;
+    color: #1f2937;
+    margin-bottom: 4px;
+}
 
-        .popup-address {
-            font-size: 12px;
-            color: #6b7280;
-        }
+.popup-address {
+    font-size: 12px;
+    color: #6b7280;
+}
 
-        .popup-fee {
-            font-size: 13px;
-            font-weight: 600;
-            color: #0369a1;
-            margin-top: 6px;
-        }
+.popup-fee {
+    font-size: 13px;
+    font-weight: 600;
+    color: #0369a1;
+    margin-top: 6px;
+}
 
-        .popup-btn {
-            width: 36px;
-            height: 36px;
-            border-radius: 50%;
-            background: #e0f2fe;
-            color: #0369a1;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            text-decoration: none;
-            flex-shrink: 0;
-            font-size: 16px;
-        }
+.popup-btn {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: #e0f2fe;
+    color: #0369a1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+    flex-shrink: 0;
+    font-size: 16px;
+}
 
-        .popup-btn:hover {
-            background: #bae6fd;
-        }
+.popup-btn:hover {
+    background: #bae6fd;
+}
+/* Side-by-side Map + Pharmacy List Layout */
+.map-layout {
+    display: flex;
+    gap: 16px;
+    margin-top: 24px;
+    padding: 0 12px 24px;
+    height: 520px;
+    box-sizing: border-box;
+}
+
+.pharmacy-sidebar {
+    width: 340px;
+    flex-shrink: 0;
+    display: flex;
+    flex-direction: column;
+    border: 1px solid #d1d5db;
+    border-radius: 8px;
+    background: #ffffff;
+    overflow: hidden;
+}
+
+.sidebar-header {
+    padding: 12px 14px;
+    border-bottom: 1px solid #e5e7eb;
+    background: #f9fafb;
+}
+
+.sidebar-header h2 {
+    margin: 0 0 10px;
+    font-size: 16px;
+    color: #111827;
+}
+
+.sidebar-controls {
+    display: flex;
+    gap: 8px;
+}
+
+.location-btn {
+    flex: 1;
+    padding: 6px 10px;
+    border: 1px solid #0284c7;
+    border-radius: 6px;
+    background: #e0f2fe;
+    color: #0369a1;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.location-btn:hover {
+    background: #bae6fd;
+}
+
+.distance-filter {
+    padding: 6px 8px;
+    border: 1px solid #d1d5db;
+    border-radius: 6px;
+    background: #ffffff;
+    font-size: 12px;
+    color: #374151;
+}
+
+.location-status {
+    margin: 8px 0 0;
+    font-size: 12px;
+    color: #6b7280;
+}
+
+.pharmacy-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    overflow-y: auto;
+    flex: 1;
+}
+
+.pharmacy-card {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 12px 14px;
+    border-bottom: 1px solid #f3f4f6;
+    cursor: pointer;
+    transition: background-color 0.15s ease;
+}
+
+.pharmacy-card:hover {
+    background: #f9fafb;
+}
+
+.pharmacy-card.active {
+    background: #eff6ff;
+    border-left: 4px solid #ea4335;
+    padding-left: 10px;
+}
+
+.pharmacy-card-info {
+    min-width: 0;
+}
+
+.pharmacy-card-name {
+    font-size: 14px;
+    font-weight: 700;
+    color: #1f2937;
+    margin-bottom: 3px;
+}
+
+.pharmacy-card-address {
+    font-size: 12px;
+    color: #6b7280;
+    line-height: 1.35;
+}
+
+.pharmacy-card-meta {
+    margin-top: 5px;
+    font-size: 12px;
+    color: #0369a1;
+    font-weight: 600;
+}
+
+.pharmacy-card-price {
+    background: #ea4335;
+    color: #ffffff;
+    font-size: 13px;
+    font-weight: 700;
+    padding: 4px 9px;
+    border-radius: 999px;
+    white-space: nowrap;
+    flex-shrink: 0;
+}
+
+.pharmacy-card-price.no-fee {
+    background: #9ca3af;
+}
+
+.pharmacy-empty {
+    padding: 20px 14px;
+    text-align: center;
+    font-size: 13px;
+    color: #6b7280;
+}
+
+.map-wrapper {
+    flex: 1;
+    min-width: 0;
+}
+
+.map-wrapper gmp-map {
+    display: block;
+    width: 100%;
+    height: 100%;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+}
+
+/* Stack vertically on smaller screens */
+@media (max-width: 768px) {
+    .map-layout {
+        flex-direction: column;
+        height: auto;
+    }
+
+    .pharmacy-sidebar {
+        width: 100%;
+        max-height: 320px;
+    }
+
+    .map-wrapper gmp-map {
+        height: 380px;
+    }
+}
