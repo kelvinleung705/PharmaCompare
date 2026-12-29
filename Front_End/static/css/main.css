@@ -258,3 +258,170 @@ th, td {
         height: 380px;
     }
 }
+
+/* Drug Search Box & Dropdown */
+.drug-search-container {
+    position: relative;
+    padding: 10px 14px;
+    border-bottom: 1px solid #e5e7eb;
+    background: #ffffff;
+}
+
+.search-controls {
+    display: flex;
+    gap: 6px;
+}
+
+#searchBy {
+    padding: 6px 8px;
+    border: 1px solid #d1d5db;
+    border-radius: 6px;
+    font-size: 12px;
+    background: #f9fafb;
+    color: #374151;
+    flex-shrink: 0;
+}
+
+#drugSearchInput {
+    flex: 1;
+    min-width: 0;
+    padding: 6px 10px;
+    border: 1px solid #d1d5db;
+    border-radius: 6px;
+    font-size: 13px;
+}
+
+#drugSearchInput:focus {
+    outline: none;
+    border-color: #0284c7;
+}
+
+/* Floating dropdown list */
+.drug-results {
+    position: absolute;
+    top: calc(100% - 4px);
+    left: 14px;
+    right: 14px;
+    z-index: 20;
+    list-style: none;
+    margin: 0;
+    padding: 4px 0;
+    background: #ffffff;
+    border: 1px solid #d1d5db;
+    border-radius: 8px;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
+    max-height: 240px;
+    overflow-y: auto;
+}
+
+.drug-results[hidden] {
+    display: none;
+}
+
+.drug-result-item {
+    padding: 8px 12px;
+    cursor: pointer;
+    border-bottom: 1px solid #f3f4f6;
+}
+
+.drug-result-item:last-child {
+    border-bottom: none;
+}
+
+.drug-result-item:hover {
+    background: #eff6ff;
+}
+
+.drug-result-title {
+    font-size: 13px;
+    font-weight: 700;
+    color: #111827;
+}
+
+.drug-result-sub {
+    font-size: 11px;
+    color: #6b7280;
+    margin-top: 2px;
+}
+
+.drug-result-empty {
+    padding: 10px 12px;
+    font-size: 12px;
+    color: #6b7280;
+    text-align: center;
+}
+
+.selected-drug {
+    margin-top: 8px;
+    padding: 8px 10px;
+    border-radius: 6px;
+    background: #e0f2fe;
+    color: #0c4a6e;
+    font-size: 12px;
+    line-height: 1.4;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+}
+
+/* Keeps `hidden` working even though .selected-drug uses display: flex */
+.selected-drug[hidden] {
+    display: none;
+}
+
+.clear-drug-btn {
+    padding: 4px 8px;
+    border: 1px solid #0284c7;
+    border-radius: 4px;
+    background: #ffffff;
+    color: #0369a1;
+    font-size: 11px;
+    font-weight: 600;
+    cursor: pointer;
+    flex-shrink: 0;
+}
+
+.clear-drug-btn:hover {
+    background: #bae6fd;
+}
+
+.selected-drug-info {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    min-width: 0;
+}
+
+.drug-qty-row {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-weight: 600;
+}
+
+.drug-qty-input {
+    width: 72px;
+    padding: 3px 6px;
+    border: 1px solid #0284c7;
+    border-radius: 4px;
+    font-size: 12px;
+    background: #ffffff;
+    color: #0c4a6e;
+}
+
+.drug-warning {
+    margin-top: 8px;
+    padding: 8px 10px;
+    border-radius: 6px;
+    border: 1px solid #f59e0b;
+    background: #fef3c7;
+    color: #92400e;
+    font-size: 12px;
+    font-weight: 600;
+    line-height: 1.4;
+}
+
+.drug-warning[hidden] {
+    display: none;
+}

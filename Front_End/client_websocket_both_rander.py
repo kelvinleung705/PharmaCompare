@@ -29,7 +29,7 @@ def index():
             image_data = f'data:{image_type};base64,{image_encoded}'
 
     pharmacies = []
-    for doc in pharmacy_collection.find({}, {"pharmacy name": 1, "pharmacy address": 1, "location": 1, "fee": 1,"fee date": 1}):
+    for doc in pharmacy_collection.find({}, {"pharmacy ident": 1, "pharmacy name": 1, "pharmacy address": 1, "location": 1, "fee": 1,"fee date": 1}):
         loc = doc.get("location")
         if not isinstance(loc, dict):
             continue
@@ -46,9 +46,10 @@ def index():
         fee_date_str = fee_date.strftime("%Y-%m-%d") if fee_date else ""
 
         pharmacies.append({
+            "ident": doc.get("pharmacy ident") or str(doc["_id"]),  # <-- ADD THIS LINE
             "name": doc.get("pharmacy name", "Pharmacy"),
             "address": doc.get("pharmacy address", ""),
-            "fee": doc.get("fee"),  # ← 加上這裡
+            "fee": doc.get("fee"),
             "fee_date": fee_date_str,
             "lat": lat,
             "lng": lng,
@@ -109,6 +110,34 @@ def search_drugs():
     for drug in results:
         print(drug)
     return jsonify(results)
+
+@app.route('/api/drug_prices', methods=['GET'])
+def get_drug_prices():
+    din = request.args.get('din', '').strip()
+    if not din:
+        return jsonify({})
+
+    cursor = pharmacy_collection.find(
+        {"medication.din": din},
+        {
+            "_id": 1,
+            "pharmacy ident": 1,
+            "medication": {"$elemMatch": {"din": din}},  # <-- ONLY returns the 1 matching drug
+        },
+    )
+
+    prices = {}
+    for doc in cursor:
+        meds = doc.get("medication") or []
+        if not meds:
+            continue
+        ident = doc.get("pharmacy ident") or str(doc["_id"])
+        prices[ident] = {
+            "cost": meds[0].get("cost"),
+            "pill_type": meds[0].get("pill type"),
+        }
+
+    return jsonify(prices)
 
 
 if __name__ == "__main__":

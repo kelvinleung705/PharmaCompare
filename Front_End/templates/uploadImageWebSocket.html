@@ -64,7 +64,7 @@
 
                         <!-- Search input -->
                         <input
-                                type="drugSearch"
+                                type="Search"
                                 id="drugSearchInput"
                                 placeholder="Type DIN, brand name, drug code, or ingredient..."
                                 autocomplete="off"
@@ -74,7 +74,26 @@
                     <!-- Pull-down list of matching drugs from MongoDB -->
                     <ul id="drugResults" class="drug-results" hidden></ul>
                     <!-- Displays the drug you clicked/selected -->
-                    <div id="selectedDrug" class="selected-drug" hidden></div>
+                    <div id="selectedDrug" class="selected-drug" hidden>
+                        <div class="selected-drug-info">
+                            <span id="selectedDrugText"></span>
+                            <div class="drug-qty-row">
+                                <label for="drugQtyInput">Qty:</label>
+                                <input
+                                    type="number"
+                                    id="drugQtyInput"
+                                    class="drug-qty-input"
+                                    min="1"
+                                    step="1"
+                                    value="1"
+                                />
+                            </div>
+                        </div>
+                        <button type="button" id="clearDrugBtn" class="clear-drug-btn" aria-label="Deselect drug">
+                            Deselect
+                        </button>
+                    </div>
+                    <div id="drugWarning" class="drug-warning" role="alert" hidden></div>
                 </div>
                 <div class="sidebar-header">
                     <h2>Nearest Pharmacies (Lowest Fee)</h2>
